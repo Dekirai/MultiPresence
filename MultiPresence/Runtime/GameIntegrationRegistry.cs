@@ -19,6 +19,7 @@ internal static class GameIntegrationRegistry
             ["Dark Souls II"] = Sync(DSII.DoAction),
             ["Dark Souls III"] = Sync(DSIII.DoAction),
             ["Dark Souls: Remastered"] = Sync(DSR.DoAction),
+            ["Dead as Disco"] = DAD.DoAction,
             ["Devil May Cry"] = DMC1.DoAction,
             ["Devil May Cry 2"] = DMC2.DoAction,
             ["Devil May Cry 3"] = DMC3.DoAction,

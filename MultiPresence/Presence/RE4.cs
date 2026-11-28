@@ -7,7 +7,7 @@ namespace MultiPresence.Presence
 {
     public class RE4
     {
-        private static DiscordRpcClient? discord;
+        private static PresenceClient? discord;
         private static DiscordStatusUpdater? updater;
         private static DateTime nextWarning;
 
@@ -16,7 +16,7 @@ namespace MultiPresence.Presence
             MemoryReader.Reset();
             nextWarning = DateTime.MinValue;
             ProcessMonitor.TryAttach("bio4");
-            discord = new DiscordRpcClient("982193093388427314");
+            discord = new PresenceClient("982193093388427314");
             discord.Initialize();
             updater = new DiscordStatusUpdater("Assets/Config/Resident Evil 4 (2005).json");
             PresenceRuntime.Start(nameof(RE4), "bio4", RPC);

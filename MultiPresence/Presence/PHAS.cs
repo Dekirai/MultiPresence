@@ -11,36 +11,36 @@ namespace MultiPresence.Presence
         private const string GameName = "Phasmophobia";
         private static readonly Dictionary<string, (string Pattern, int Operand, int Length)> Patterns = new Dictionary<string, (string Pattern, int Operand, int Length)>
         {
-            { "SeasonalEventType", ("48 8B 0D ?? ?? ?? ?? 48 8B 81 B8 00 00 00 48 83 38 00 0F 85 ?? ?? ?? ?? 48 89 5C 24 30 48 89 74 24 38 48 89 7C 24 20 E8 E4 48 00 FE", 3, 7) },
-            { "LevelStatsType", ("48 8B 0D ?? ?? ?? ?? 48 89 5C 24 30 48 89 7C 24 20 48 8B 81 B8 00 00 00 48 83 38 00 0F 85 ?? ?? ?? ?? E8 FD 96 09 FE", 3, 7) },
-            { "SeasonalEventAuthLayout", ("33 C9 E8 D7 BD F6 FF 48 85 C0 0F 84 ?? ?? ?? ?? 48 8B 88 D0 00 00 00 48 85 C9 0F 84 ?? ?? ?? ?? 33 D2 E8 B7 0E EC FF 84 C0 0F 84 ?? ?? ?? ??", 0, 0) },
+            { "SeasonalEventType", ("48 8B 0D ?? ?? ?? ?? 48 8B 81 B8 00 00 00 48 83 38 00 0F 85 ?? ?? ?? ?? 48 89 5C 24 30 48 89 74 24 38 48 89 7C 24 20 E8 ?? ?? ?? ??", 3, 7) },
+            { "LevelStatsType", ("48 8B 0D ?? ?? ?? ?? 48 89 5C 24 30 48 89 7C 24 20 48 8B 81 B8 00 00 00 48 83 38 00 0F 85 ?? ?? ?? ?? E8 ?? ?? ?? ??", 3, 7) },
+            { "SeasonalEventAuthLayout", ("33 C9 E8 ?? ?? ?? ?? 48 85 C0 0F 84 ?? ?? ?? ?? 48 8B 88 D0 00 00 00 48 85 C9 0F 84 ?? ?? ?? ?? 33 D2 E8 ?? ?? ?? ?? 84 C0 0F 84 ?? ?? ?? ??", 0, 0) },
             { "AuthStateLayout", ("83 79 28 02 0F 94 C0 C3", 0, 0) },
-            { "SeasonalEventWriteLayout", ("E8 A5 B7 D3 01 F6 D8 1B DB 83 E3 05 89 5F 20", 0, 0) },
-            { "MainManagerType", ("48 8B 05 ?? ?? ?? ?? 83 B8 E0 00 00 00 00 75 ?? 48 8B C8 E8 A7 F2 8A FF 48 8B 05 ?? ?? ?? ?? 48 8B 80 B8 00 00 00 48 8B D3 48 89 18 48 8B 0D ?? ?? ?? ?? 48 8B 89 B8 00 00 00 E8 D0 2E 8D FF", 3, 7) },
-            { "PhotonType", ("48 8B 05 ?? ?? ?? ?? 83 B8 E0 00 00 00 00 75 ?? 48 8B C8 E8 88 4F 02 FC 48 8B 05 ?? ?? ?? ?? 48 8B 88 B8 00 00 00 0F B6 41 38 48 83 C4 28 C3", 3, 7) },
-            { "LevelValuesType", ("48 8B 05 ?? ?? ?? ?? 48 8B 88 B8 00 00 00 48 8B 19 48 8B 0D ?? ?? ?? ?? 83 B9 E0 00 00 00 00 75 ?? E8 78 C1 06 FE 45 33 C0 33 D2 48 8B CB", 3, 7) },
-            { "GameControllerType", ("48 8B 05 ?? ?? ?? ?? 48 8B 90 B8 00 00 00 48 89 1A 48 8B D3 48 8B 0D ?? ?? ?? ?? 48 8B 89 B8 00 00 00 E8 48 71 10 FE", 3, 7) },
-            { "LevelControllerType", ("48 8B 05 ?? ?? ?? ?? 48 8B D6 48 89 5C 24 58 48 89 7C 24 68 48 8B 88 B8 00 00 00 48 89 31 48 8B 0D ?? ?? ?? ?? 48 8B 89 B8 00 00 00 E8 E2 A4 0C FE 48 8B 56 70 48 8D 4E 30 48 89 56 30 E8 D1 A4 0C FE", 3, 7) },
-            { "PhotonCurrentRoomLayout", ("48 8B 81 B8 00 00 00 80 78 38 00 75 ?? 83 B9 E0 00 00 00 00 75 ?? E8 59 5B 02 FC 48 8B 0D ?? ?? ?? ?? 48 8B 81 B8 00 00 00", 0, 0) },
+            { "SeasonalEventWriteLayout", ("E8 ?? ?? ?? ?? F6 D8 1B DB 83 E3 05 89 5F 20", 0, 0) },
+            { "MainManagerType", ("48 8B 05 ?? ?? ?? ?? 83 B8 ?? ?? ?? ?? 00 75 ?? 48 8B C8 E8 ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 8B 80 B8 00 00 00 48 8B D3 48 89 18 48 8B 0D ?? ?? ?? ?? 48 8B 89 B8 00 00 00 E8 ?? ?? ?? ?? 48 8B 0D ?? ?? ?? ?? 83 B9 ?? ?? ?? ?? 00", 3, 7) },
+            { "PhotonType", ("48 8B 05 ?? ?? ?? ?? 83 B8 ?? ?? ?? ?? 00 75 ?? 48 8B C8 E8 ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 8B 80 B8 00 00 00 0F B6 40 38 48 83 C4 28 C3", 3, 7) },
+            { "LevelValuesType", ("48 8B 05 ?? ?? ?? ?? 48 8B D3 48 8B 88 B8 00 00 00 48 89 19 48 8B 0D ?? ?? ?? ?? 48 8B 89 B8 00 00 00 E8 ?? ?? ?? ?? 33 D2 48 8B CB E8 ?? ?? ?? ?? 48 85 C0", 3, 7) },
+            { "GameControllerType", ("48 8B 05 ?? ?? ?? ?? 48 8B 90 B8 00 00 00 48 89 1A 48 8B D3 48 8B 0D ?? ?? ?? ?? 48 8B 89 B8 00 00 00 E8 ?? ?? ?? ?? 48 8B 0D ?? ?? ?? ?? 83 B9 ?? ?? ?? ?? 00 75 ?? E8 ?? ?? ?? ?? 33 C9 E8 ?? ?? ?? ?? 48 85 C0 74 ?? 33 C9", 3, 7) },
+            { "LevelControllerType", ("48 8B 05 ?? ?? ?? ?? 33 DB 89 5C 24 70 48 8B D5 88 5C 24 60 48 89 74 24 68 48 8B 88 B8 00 00 00 48 89 7C 24 40 48 89 29 48 8B 0D ?? ?? ?? ?? 48 8B 89 B8 00 00 00 E8 ?? ?? ?? ?? 48 8B 55 70 48 8D 4D 30 48 89 55 30 E8 ?? ?? ?? ??", 3, 7) },
+            { "PhotonCurrentRoomLayout", ("48 8B 81 B8 00 00 00 80 78 38 00 75 ?? 83 B9 ?? ?? ?? ?? 00 75 ?? E8 ?? ?? ?? ?? 48 8B 0D ?? ?? ?? ?? 48 8B 81 B8 00 00 00 48 83 78 08 00 75 ??", 0, 0) },
             { "PhotonOnlineRoomLayout", ("48 8B 81 B8 00 00 00 48 8B 40 08 48 85 C0 74 ?? 48 8B 80 08 01 00 00 48 83 C4 28 C3", 0, 0) },
-            { "PhotonOfflineRoomLayout", ("83 B9 E0 00 00 00 00 75 ?? E8 FE 5A 02 FC 48 8B 0D ?? ?? ?? ?? 48 8B 81 B8 00 00 00 48 8B 40 40 48 83 C4 28 C3", 0, 0) },
-            { "PhotonClientStateLayout", ("83 B9 E0 00 00 00 00 75 ?? E8 FE 50 02 FC 48 8B 0D ?? ?? ?? ?? 48 8B 81 B8 00 00 00 48 8B 48 08 48 85 C9 74 ?? 8B 81 90 00 00 00 48 83 C4 28 C3", 0, 0) },
-            { "PhotonInRoomLayout", ("48 8B 0D ?? ?? ?? ?? 83 B9 E0 00 00 00 00 75 ?? E8 8B 59 02 FC 33 C9 E8 D4 07 00 00 83 F8 09 0F 94 C0 48 83 C4 28 C3", 0, 0) },
-            { "PhotonLoadingLayout", ("48 8B 05 ?? ?? ?? ?? 48 8B 88 B8 00 00 00 C6 41 54 00 48 8B 05 ?? ?? ?? ?? 48 8B 88 B8 00 00 00 C6 81 D1 00 00 00 01 48 8B 0D ?? ?? ?? ?? E8 42 7C 05 FC", 0, 0) },
+            { "PhotonOfflineRoomLayout", ("83 B9 ?? ?? ?? ?? 00 75 ?? E8 ?? ?? ?? ?? 48 8B 0D ?? ?? ?? ?? 48 8B 81 B8 00 00 00 48 8B 40 40 48 83 C4 28 C3", 0, 0) },
+            { "PhotonClientStateLayout", ("48 8B 81 B8 00 00 00 48 83 78 08 00 74 ?? 83 B9 ?? ?? ?? ?? 00 75 ?? E8 ?? ?? ?? ?? 48 8B 0D ?? ?? ?? ?? 48 8B 81 B8 00 00 00 48 8B 40 08 48 85 C0 74 ?? 8B 80 90 00 00 00", 0, 0) },
+            { "PhotonInRoomLayout", ("48 8B 0D ?? ?? ?? ?? 83 B9 ?? ?? ?? ?? 00 75 ?? E8 ?? ?? ?? ?? 33 C9 E8 ?? ?? ?? ?? 83 F8 09 0F 94 C0 48 83 C4 28 C3", 0, 0) },
+            { "PhotonLoadingLayout", ("48 8B 05 ?? ?? ?? ?? 48 8B 88 B8 00 00 00 C6 41 54 00 48 8B 05 ?? ?? ?? ?? 48 8B 88 B8 00 00 00 C6 81 D1 00 00 00 01 48 8B 0D ?? ?? ?? ?? E8 ?? ?? ?? ??", 0, 0) },
             { "RoomPlayerCountLayout", ("48 83 7B 70 00 74 ?? 48 8B 15 ?? ?? ?? ?? 48 8B 4B 70 48 83 C4 20 5B E9 ?? ?? ?? ??", 0, 0) },
             { "DictionaryCountLayout", ("8B 41 20 2B 41 28 C3", 0, 0) },
-            { "CurrentDifficultyLayout", ("48 8B D9 33 C9 E8 70 05 A9 01 48 85 C0 74 ?? 48 8B 50 38 45 33 C0 48 8B CB 48 83 C4 20 5B E9 ?? ?? ?? ??", 0, 0) },
-            { "MapLayout", ("48 8B 0D ?? ?? ?? ?? 48 8B 7B 48 83 B9 E0 00 00 00 00 75 ?? E8 FA 30 07 FE 45 33 C0 33 D2 48 8B CF E8 FD 75 EE 02 84 C0", 0, 0) },
+            { "CurrentDifficultyLayout", ("48 8B D9 33 C9 E8 ?? ?? ?? ?? 48 85 C0 74 ?? 48 8B 50 38 45 33 C0 48 8B CB 48 83 C4 20 5B E9 ?? ?? ?? ??", 0, 0) },
+            { "MapLayout", ("48 8B 0D ?? ?? ?? ?? 48 8B 7B 48 83 B9 ?? ?? ?? ?? 00 75 ?? E8 ?? ?? ?? ?? 45 33 C0 33 D2 48 8B CF E8 ?? ?? ?? ?? 84 C0 0F 84 ?? ?? ?? ?? 48 8B 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 8D 4B 48 48 89 43 48 48 8B D0 E8 ?? ?? ?? ??", 0, 0) },
             { "DifficultyCustomLayout", ("83 79 18 06 74 ?? 83 79 18 07 74 ?? 83 79 18 08 0F 94 C0 C3 B0 01 C3", 0, 0) },
-            { "Network", ("48 8B 05 ?? ?? ?? ?? 48 8B 88 B8 00 00 00 48 8B 19 48 8B 0D ?? ?? ?? ?? 83 B9 E0 00 00 00 00 75 ?? E8 28 C8 03 FE 45 33 C0 33 D2 48 8B CB E8 2B 0D EB 02 84 C0 75 ?? 48 8B 05 ?? ?? ?? ?? 48 8B 80 B8 00 00 00 48 8B 00", 3, 7) },
-            { "NetworkPlayerLayout", ("40 53 48 83 EC 20 80 3D ?? ?? ?? ?? 00 48 8B D9 75 ?? 48 8D 0D ?? ?? ?? ?? E8 52 0F 06 FE C6 05 ?? ?? ?? ?? 01 48 8B 53 28 48 85 D2 75 ??", 0, 0) },
-            { "NetworkLocalPlayerLayout", ("40 53 48 83 EC 20 80 3D ?? ?? ?? ?? 00 48 8B D9 75 ?? 48 8D 0D ?? ?? ?? ?? E8 32 0E 06 FE C6 05 ?? ?? ?? ?? 01 48 8B 53 30 48 85 D2 75 ??", 0, 0) },
-            { "PlayerRoomWriteLayout", ("48 8D 4B 50 48 89 7B 50 48 8B D7 E8 57 D9 AF FF 33 D2 48 8B CF E8 6D 8F 00 00 45 33 C0 48 8B D0 48 8B CF E8 1F B8 94 04", 0, 0) },
-            { "CCTVController", ("48 8B 05 ?? ?? ?? ?? 48 8B 88 B8 00 00 00 48 8B 09 48 85 C9 74 ?? 0F B6 56 20 45 33 C0 E8 CD FD 05 01", 3, 7) },
-            { "LocalTruckFlagLayout", ("88 91 A0 00 00 00 84 D2 75 07 33 D2 E9 3F 1D 00 00 33 D2 E9 E8 1B 00 00", 0, 0) }
+            { "Network", ("48 8B 05 ?? ?? ?? ?? 48 8B D6 48 8B 88 B8 00 00 00 48 89 31 48 8B 0D ?? ?? ?? ?? 48 8B 89 B8 00 00 00 E8 ?? ?? ?? ?? 33 D2", 3, 7) },
+            { "NetworkPlayerLayout", ("40 53 48 83 EC 20 80 3D ?? ?? ?? ?? 00 48 8B D9 75 ?? 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? C6 05 ?? ?? ?? ?? 01 4C 8B 43 28 33 D2 4D 85 C0 74 ??", 0, 0) },
+            { "NetworkLocalPlayerLayout", ("40 53 48 83 EC 20 80 3D ?? ?? ?? ?? 00 48 8B D9 75 ?? 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? C6 05 ?? ?? ?? ?? 01 4C 8B 43 30 33 D2 4D 85 C0 74 ??", 0, 0) },
+            { "PlayerRoomWriteLayout", ("48 8B 05 ?? ?? ?? ?? 48 8B 88 B8 00 00 00 48 8B 11 48 85 D2 0F 84 ?? ?? ?? ?? 48 8B 52 70 48 8D 4B 48 48 89 53 48 E8 ?? ?? ?? ??", 0, 0) },
+            { "CCTVController", ("48 8B 05 ?? ?? ?? ?? 48 8B D7 48 89 5C 24 30 48 89 74 24 38 48 8B 88 B8 00 00 00 48 89 39", 3, 7) },
+            { "LocalTruckFlagLayout", ("88 91 A0 00 00 00 84 D2 75 ?? 33 D2 E9 ?? ?? ?? ?? 33 D2 E9 ?? ?? ?? ??", 0, 0) }
         };
         private static Dictionary<string, ulong> addresses = new Dictionary<string, ulong>();
-        private static DiscordRpcClient? discord;
+        private static PresenceClient? discord;
         private static DiscordStatusUpdater? updater;
         private static int cachedProcessId, cachedModuleSize;
         private static ulong cachedModuleBase;
@@ -49,7 +49,7 @@ namespace MultiPresence.Presence
         {
             ResetAddresses();
             GetPID();
-            discord = new DiscordRpcClient("1562392149192871977");
+            discord = new PresenceClient("1562392149192871977");
             InitializeDiscord();
             updater = new DiscordStatusUpdater("Assets/Config/Phasmophobia.json");
             PresenceRuntime.Start(nameof(PHAS), GameName, RPC);
@@ -289,12 +289,12 @@ namespace MultiPresence.Presence
             var difficulty = ReadUnityObject(Pointer(values.Object.Address + 0x38), "Difficulty");
             var player = ReadUnityObject(Pointer(network.Object.Address + 0x28), "PCPlayer", "VRPlayer");
             var local = ReadUnityObject(Pointer(network.Object.Address + 0x30), "LocalPCPlayer", "LocalVRPlayer");
-            if (map == null || difficulty == null || player == null || local == null || Pointer(player.Address + 0x110) != local.Address || Pointer(local.Address + 0x20) != player.Address)
+            if (map == null || difficulty == null || player == null || local == null || Pointer(player.Address + 0x108) != local.Address || Pointer(local.Address + 0x20) != player.Address)
             {
                 return null;
             }
 
-            var room = ReadUnityObject(Pointer(player.Address + 0x50), "LevelRoom");
+            var room = ReadUnityObject(Pointer(player.Address + 0x48), "LevelRoom");
             if (room == null)
             {
                 return null;
@@ -324,14 +324,14 @@ namespace MultiPresence.Presence
             }
 
             var inTruck = ReadBool(cctv.Object.Address + 0xA0);
-            return new Contract(level, game, values, network, cctv, map, difficulty, player, local, room, rooms, roomCount, outside, index, inTruck, ReadInt(map.Address + 0x68), ReadInt(map.Address + 0x18), ReadBool(map.Address + 0x20), ReadManagedString(Pointer(map.Address + 0x28)), ReadManagedString(Pointer(map.Address + 0x58)), ReadInt(difficulty.Address + 0x18), ReadManagedString(Pointer(difficulty.Address + 0x20)), ReadManagedString(Pointer(room.Address + 0x70)), ReadSeasonalEvent());
+            return new Contract(level, game, values, network, cctv, map, difficulty, player, local, room, rooms, roomCount, outside, index, inTruck, ReadInt(map.Address + 0x68), ReadInt(map.Address + 0x18), ReadBool(map.Address + 0x20), ReadManagedString(Pointer(map.Address + 0x28)), ReadManagedString(Pointer(map.Address + 0x58)), ReadInt(difficulty.Address + 0x18), ReadManagedString(Pointer(difficulty.Address + 0x20)), ReadManagedString(Pointer(room.Address + 0x80)), ReadSeasonalEvent());
         }
 
         private static SeasonalEventData ReadSeasonalEvent()
         {
             var controller = ReadManagedSingleton("SeasonalEventType", "SeasonalEventController");
             var stats = ReadManagedSingleton("LevelStatsType", "LevelStats");
-            var status = stats.Object == null ? null : ReadManagedObject(Pointer(stats.Object.Address + 0xD0), "ഹദലഭഥഭയറഭ");
+            var status = stats.Object == null ? null : ReadManagedObject(Pointer(stats.Object.Address + 0xD0), "നഩദലപണതശജ");
             var statusValue = status == null ? 0 : ReadInt(status.Address + 0x28);
             var cachedValue = controller.Object == null ? 0 : ReadInt(controller.Object.Address + 0x20);
             if (statusValue is < 0 or > 3 || cachedValue is < 0 or > 5)
@@ -514,8 +514,14 @@ namespace MultiPresence.Presence
             foreach (var entry in Patterns)
             {
                 var spec = entry.Value;
-                var match = FindUniquePattern(moduleBase, module.ModuleMemorySize, spec.Pattern);
-                var target = spec.Length == 0 ? match : checked((ulong)((long)match + spec.Length + ReadInt(match + (ulong)spec.Operand)));
+                var matches = FindPatternMatches(moduleBase, module.ModuleMemorySize, spec.Pattern);
+                var targets = spec.Length == 0 ? matches.Take(1).ToArray() : matches.Select(match => checked((ulong)((long)match + spec.Length + ReadInt(match + (ulong)spec.Operand)))).Distinct().ToArray();
+                if (targets.Length != 1)
+                {
+                    throw new InvalidDataException("Phasmophobia: manager pattern is ambiguous.");
+                }
+
+                var target = targets[0];
                 if (target < moduleBase || target + 8 > moduleBase + (ulong)module.ModuleMemorySize)
                 {
                     throw new InvalidDataException("Phasmophobia: AOB target is outside the module.");
@@ -527,7 +533,7 @@ namespace MultiPresence.Presence
             addresses = resolved;
         }
 
-        private static ulong FindUniquePattern(ulong moduleBase, int moduleSize, string signature)
+        private static List<ulong> FindPatternMatches(ulong moduleBase, int moduleSize, string signature)
         {
             if (moduleSize < 64)
             {
@@ -562,7 +568,7 @@ namespace MultiPresence.Presence
             }
 
             const int chunkSize = 1024 * 1024;
-            ulong match = 0;
+            var hits = new List<ulong>();
             for (var section = 0; section < sectionCount; section++)
             {
                 var header = sectionTable + (ulong)section * 40;
@@ -614,18 +620,12 @@ namespace MultiPresence.Presence
                             continue;
                         }
 
-                        var address = moduleBase + rva + offset + (ulong)candidate;
-                        if (match != 0 && match != address)
-                        {
-                            throw new InvalidDataException("Phasmophobia: manager pattern is ambiguous.");
-                        }
-
-                        match = address;
+                        hits.Add(moduleBase + rva + offset + (ulong)candidate);
                     }
                 }
             }
 
-            return match != 0 ? match : throw new InvalidDataException("Phasmophobia: manager pattern was not found.");
+            return hits.Count != 0 ? hits : throw new InvalidDataException("Phasmophobia: manager pattern was not found.");
         }
 
         private static void InitializeDiscord()

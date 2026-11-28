@@ -10,7 +10,7 @@ namespace MultiPresence.Presence
     {
         private const string ProcessName = "defiance";
         private const string GameName = "Legacy of Kain: Defiance Remastered";
-        private static DiscordRpcClient? discord;
+        private static PresenceClient? discord;
         private static DiscordStatusUpdater? updater;
         private static DateTime nextWarning;
 
@@ -19,7 +19,7 @@ namespace MultiPresence.Presence
             MemoryReader.Reset();
             nextWarning = DateTime.MinValue;
             GetPID();
-            discord = new DiscordRpcClient("1569355364712054825");
+            discord = new PresenceClient("1569355364712054825");
             InitializeDiscord();
             updater = new DiscordStatusUpdater("Assets/Config/Legacy of Kain Defiance Remastered.json");
             PresenceRuntime.Start(nameof(LOKD), ProcessName, RPC);

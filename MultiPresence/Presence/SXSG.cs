@@ -9,7 +9,7 @@ namespace MultiPresence.Presence
     {
         private const string SonicProcessName = "SONIC_GENERATIONS";
         private const string ShadowProcessName = "SONIC_X_SHADOW_GENERATIONS";
-        private static DiscordRpcClient? discord;
+        private static PresenceClient? discord;
         private static DiscordStatusUpdater? updater;
         private static bool shadow;
         private static DateTime nextWarning;
@@ -30,7 +30,7 @@ namespace MultiPresence.Presence
             MemoryReader.Reset();
             nextWarning = DateTime.MinValue;
             GetPID();
-            discord = new DiscordRpcClient(shadow ? "1564332536660889841" : "1430902391665987605");
+            discord = new PresenceClient(shadow ? "1564332536660889841" : "1430902391665987605");
             InitializeDiscord();
             updater = new DiscordStatusUpdater(shadow
                 ? "Assets/Config/Shadow Generations.json"

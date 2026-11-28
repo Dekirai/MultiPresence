@@ -10,7 +10,7 @@ namespace MultiPresence.Presence
     {
         private const string ProcessName = "DevilMayCry5";
         private const string GameName = "Devil May Cry 5";
-        private static DiscordRpcClient? discord;
+        private static PresenceClient? discord;
         private static DiscordStatusUpdater? updater;
         private static DateTime nextWarning;
 
@@ -19,7 +19,7 @@ namespace MultiPresence.Presence
             MemoryReader.Reset();
             nextWarning = DateTime.MinValue;
             GetPID();
-            discord = new DiscordRpcClient("1358118109004828802");
+            discord = new PresenceClient("1358118109004828802");
             InitializeDiscord();
             updater = new DiscordStatusUpdater("Assets/Config/Devil May Cry 5.json");
             PresenceRuntime.Start(nameof(DMC5), ProcessName, RPC);

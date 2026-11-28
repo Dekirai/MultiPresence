@@ -7,13 +7,13 @@ namespace MultiPresence.Presence
 {
     public class PDMM
     {
-        private static DiscordRpcClient? discord;
+        private static PresenceClient? discord;
         private static DiscordStatusUpdater? updater;
 
         public static void DoAction()
         {
             GetPID();
-            discord = new DiscordRpcClient("1373346929479647252");
+            discord = new PresenceClient("1373346929479647252");
             InitializeDiscord();
             updater = new DiscordStatusUpdater("Assets/config/Project Diva Mega Mix+.json");
             PresenceRuntime.Start(nameof(PDMM), "DivaMegaMix", RPC);

@@ -9,7 +9,7 @@ namespace MultiPresence.Presence
     {
         private const string GameName = "Croc 2";
         private const string ProcessName = "croc2";
-        private static DiscordRpcClient? discord;
+        private static PresenceClient? discord;
         private static DiscordStatusUpdater? updater;
         private static DateTime nextWarning;
 
@@ -18,7 +18,7 @@ namespace MultiPresence.Presence
             MemoryReader.Reset();
             nextWarning = DateTime.MinValue;
             GetPID();
-            discord = new DiscordRpcClient("1566448655983050842");
+            discord = new PresenceClient("1566448655983050842");
             InitializeDiscord();
             updater = new DiscordStatusUpdater("Assets/Config/Croc 2.json");
             PresenceRuntime.Start(nameof(CROC2), ProcessName, RPC);

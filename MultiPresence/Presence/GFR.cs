@@ -9,7 +9,7 @@ namespace MultiPresence.Presence
     public class GFR
     {
         private const string GameName = "Gunfire Reborn";
-        private static DiscordRpcClient? discord;
+        private static PresenceClient? discord;
         private static DiscordStatusUpdater? updater;
         private static DateTime nextWarning;
 
@@ -18,7 +18,7 @@ namespace MultiPresence.Presence
             MemoryReader.Reset();
             nextWarning = DateTime.MinValue;
             GetPID();
-            discord = new DiscordRpcClient("1342886727953416313");
+            discord = new PresenceClient("1342886727953416313");
             InitializeDiscord();
             updater = new DiscordStatusUpdater("Assets/Config/Gunfire Reborn.json");
             PresenceRuntime.Start(nameof(GFR), GameName, RPC);

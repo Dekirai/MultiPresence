@@ -10,7 +10,7 @@ namespace MultiPresence.Presence
     {
         private const string ProcessName = "Vampire Crawlers";
         private const string GameName = "Vampire Crawlers";
-        private static DiscordRpcClient? discord;
+        private static PresenceClient? discord;
         private static DiscordStatusUpdater? updater;
         private static DateTime nextWarning;
         public static Task DoAction()
@@ -18,7 +18,7 @@ namespace MultiPresence.Presence
             MemoryReader.Reset();
             nextWarning = DateTime.MinValue;
             GetPID();
-            discord = new DiscordRpcClient("1562723812523647096");
+            discord = new PresenceClient("1562723812523647096");
             InitializeDiscord();
             updater = new DiscordStatusUpdater("Assets/Config/Vampire Crawlers.json");
             PresenceRuntime.Start(nameof(VC), ProcessName, RPC);

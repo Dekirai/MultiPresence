@@ -323,6 +323,24 @@ internal static class ConfigurationEditorCatalog
                 case "maxhealth": return "6000";
             }
         }
+        if (game == "deadasdisco")
+        {
+            switch (key)
+            {
+                case "song": return "Linkin Park - Given Up";
+                case "title": return "Given Up";
+                case "artist": return "Linkin Park";
+                case "bpm": return "200";
+                case "bpmdisplay": return " | 200 BPM";
+                case "score": return "8184";
+                case "combo": return "22";
+                case "maxcombo": return "109";
+                case "elapsed": return "01:01";
+                case "length": return "03:09";
+                case "timeleft": return "02:07";
+                case "timeleftdisplay": return " | 02:07 left";
+            }
+        }
         if (game == "finalfantasyresonance")
         {
             switch (key)

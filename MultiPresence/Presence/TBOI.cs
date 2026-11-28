@@ -10,10 +10,12 @@ namespace MultiPresence.Presence
         private const string GamePattern = "8B 0D ?? ?? ?? ?? 85 C9 0F 84 ?? ?? ?? ?? 8B 81 AC BA 01 00 2B 81 A8 BA 01 00 C1 F8 02 85 C0";
         private const string SavePattern = "A1 ?? ?? ?? ?? 68 ?? ?? ?? ?? 8B B0 24 03 00 00 8D B8 ?? ?? ?? ?? 05 ?? ?? ?? ?? 50";
         private const string ScorePattern = "A1 ?? ?? ?? ?? FF B0 ?? ?? ?? ?? 8D 45 A8 68 ?? ?? ?? ?? 6A 40 50 E8 ?? ?? ?? ?? 83 C4 10";
-        private const string TimePattern = "8B 81 F8 64 02 00 C3";
-        private const string NamePattern = "83 B9 D8 13 00 00 10 8D 81 C4 13 00 00 72 02 8B 00 C3";
+        private const string TimePattern = "C7 83 28 66 02 00 00 00 00 00 C7 83 2C 66 02 00 00 00 00 00";
+        private const string NamePattern = "83 B9 DC 13 00 00 10 8D 81 C8 13 00 00 72 02 8B 00 C3";
+        private const string PlayerTypePattern = "8B 81 C4 13 00 00 C3";
+        private const string DifficultyPattern = "8B 81 68 6E 02 00 C3";
         private const string HeartsPattern = "8B 81 88 1D 00 00 C3 CC CC CC CC CC CC CC CC CC 8B 81 A4 1D 00 00 C3";
-        private static DiscordRpcClient? discord;
+        private static PresenceClient? discord;
         private static DiscordStatusUpdater? updater;
         private static int cachedProcessId;
         private static ulong cachedModuleBase, gameSlot, saveSlot;
@@ -23,7 +25,7 @@ namespace MultiPresence.Presence
         {
             ResetAddresses();
             GetPID();
-            discord = new DiscordRpcClient("1378819491902918758");
+            discord = new PresenceClient("1378819491902918758");
             InitializeDiscord();
             updater = new DiscordStatusUpdater("Assets/config/The Binding of Isaac Rebirth.json");
             PresenceRuntime.Start(nameof(TBOI), ProcessName, RPC);
@@ -161,7 +163,7 @@ namespace MultiPresence.Presence
                 return BitConverter.ToInt32(stats, offset);
             }
 
-            var snapshot = new Snapshot(true, floor, ReadInt(game + 4), ReadInt(game + 0xC), ReadInt(game + 0x269C8), ReadInt(game + 0x264F8), ReadInt(game + scoreOffset), Stat(0x80), ReadPlayerName(player), Stat(0x1C), Stat(0x24), Stat(0x28), Stat(0), Stat(4), Stat(8), Stat(0xC), BitConverter.ToUInt32(stats, 0x10), ReadInt(player + 0x1D88), Hypervisor.Read<uint>(player + 0x1D8C, true), ReadInt(player + 0x1DA4), ReadInt(player + 0x194C), streak, tokens);
+            var snapshot = new Snapshot(true, floor, ReadInt(game + 4), ReadInt(game + 0xC), ReadInt(game + 0x26E68), ReadInt(game + 0x2662C), ReadInt(game + scoreOffset), Stat(0x84), ReadPlayerName(player), Stat(0x1C), Stat(0x24), Stat(0x28), Stat(0), Stat(4), Stat(8), Stat(0xC), BitConverter.ToUInt32(stats, 0x10), ReadInt(player + 0x1D88), Hypervisor.Read<uint>(player + 0x1D8C, true), ReadInt(player + 0x1DA4), ReadInt(player + 0x194C), streak, tokens);
             if (game != Pointer(gameSlot) || begin != Pointer(game + 0x1BAA8) || end != Pointer(game + 0x1BAAC) || player != Pointer(begin) || floor != ReadInt(game))
             {
                 throw new InvalidDataException("Binding of Isaac: scene changed during the read; retry next poll.");
@@ -172,7 +174,7 @@ namespace MultiPresence.Presence
 
         private static string ReadPlayerName(ulong player)
         {
-            var text = player + 0x13C4;
+            var text = player + 0x13C8;
             var length = Hypervisor.Read<uint>(text + 0x10, true);
             var capacity = Hypervisor.Read<uint>(text + 0x14, true);
             if (length == 0 || length > 256 || capacity < length)
@@ -286,12 +288,14 @@ namespace MultiPresence.Presence
             var scoreMatch = FindUniquePattern(moduleBase, module.ModuleMemorySize, ScorePattern);
             FindUniquePattern(moduleBase, module.ModuleMemorySize, TimePattern);
             FindUniquePattern(moduleBase, module.ModuleMemorySize, NamePattern);
+            FindUniquePattern(moduleBase, module.ModuleMemorySize, PlayerTypePattern);
+            FindUniquePattern(moduleBase, module.ModuleMemorySize, DifficultyPattern);
             FindUniquePattern(moduleBase, module.ModuleMemorySize, HeartsPattern);
             var game = Pointer(gameMatch + 2);
             var save = Pointer(saveMatch + 1);
             var scoreGame = Pointer(scoreMatch + 1);
             var offset = Hypervisor.Read<uint>(scoreMatch + 7, true);
-            if (game != scoreGame || game < moduleBase || save < moduleBase || game + 4 > moduleBase + (ulong)module.ModuleMemorySize || save + 4 > moduleBase + (ulong)module.ModuleMemorySize || offset != 0x26718)
+            if (game != scoreGame || game < moduleBase || save < moduleBase || game + 4 > moduleBase + (ulong)module.ModuleMemorySize || save + 4 > moduleBase + (ulong)module.ModuleMemorySize || offset != 0x26BB8)
             {
                 throw new InvalidDataException("Binding of Isaac: pattern targets or object layout changed.");
             }

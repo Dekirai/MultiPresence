@@ -10,7 +10,7 @@ namespace MultiPresence.Presence
     {
         private const string ProcessName = "VisionsofMana-Win64-Shipping";
         private const string GameName = "Visions of Mana";
-        private static DiscordRpcClient? discord;
+        private static PresenceClient? discord;
         private static DiscordStatusUpdater? updater;
         private static DateTime nextWarning;
 
@@ -19,7 +19,7 @@ namespace MultiPresence.Presence
             MemoryReader.Reset();
             nextWarning = DateTime.MinValue;
             GetPID();
-            discord = new DiscordRpcClient("1279828464613982333");
+            discord = new PresenceClient("1279828464613982333");
             InitializeDiscord();
             updater = new DiscordStatusUpdater("Assets/Config/Visions of Mana.json");
             PresenceRuntime.Start(nameof(VOM), ProcessName, RPC);

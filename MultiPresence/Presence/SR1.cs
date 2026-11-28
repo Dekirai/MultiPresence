@@ -10,7 +10,7 @@ namespace MultiPresence.Presence
     {
         private const string ProcessName = "SRX";
         private const string GameName = "Legacy of Kain Soul Reaver 1";
-        private static DiscordRpcClient? discord;
+        private static PresenceClient? discord;
         private static DiscordStatusUpdater? updater;
         private static DateTime nextWarning;
 
@@ -19,7 +19,7 @@ namespace MultiPresence.Presence
             MemoryReader.Reset();
             nextWarning = DateTime.MinValue;
             GetPID();
-            discord = new DiscordRpcClient("1563488496893558804");
+            discord = new PresenceClient("1563488496893558804");
             InitializeDiscord();
             updater = new DiscordStatusUpdater("Assets/Config/Legacy of Kain Soul Reaver 1.json");
             PresenceRuntime.Start(nameof(SR1), ProcessName, RPC);

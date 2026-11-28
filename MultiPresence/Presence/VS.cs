@@ -12,7 +12,7 @@ namespace MultiPresence.Presence
         private const string ModuleName = "GameAssembly.dll";
         private const string ManagerPattern = "48 8B 05 ?? ?? ?? ?? 48 8B 88 B8 00 00 00 80 79 20 00 75 ?? " + "48 8B 05 ?? ?? ?? ?? 48 8B 88 B8 00 00 00 48 8B 01";
         private const string SurvivedSecondsField = "<SurvivedSeconds>k__BackingField";
-        private static DiscordRpcClient? discord;
+        private static PresenceClient? discord;
         private static DiscordStatusUpdater? updater;
         private static int cachedProcessId, survivedSecondsOffset;
         private static ulong cachedModuleBase, adventureClassSlot, gameManagerClassSlot;
@@ -22,7 +22,7 @@ namespace MultiPresence.Presence
         {
             ResetAddresses();
             GetPID();
-            discord = new DiscordRpcClient("1283783524423438409");
+            discord = new PresenceClient("1283783524423438409");
             InitializeDiscord();
             updater = new DiscordStatusUpdater("Assets/config/Vampire Survivors.json");
             PresenceRuntime.Start(nameof(VS), ProcessName, RPC);

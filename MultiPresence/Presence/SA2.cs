@@ -7,12 +7,12 @@ namespace MultiPresence.Presence
 {
     public class SA2
     {
-        private static DiscordRpcClient? discord;
+        private static PresenceClient? discord;
         private static DiscordStatusUpdater? updater;
         public static void DoAction()
         {
             GetPID();
-            discord = new DiscordRpcClient("982562008228560986");
+            discord = new PresenceClient("982562008228560986");
             InitializeDiscord();
             updater = new DiscordStatusUpdater("Assets/config/Sonic Adventure 2.json");
             PresenceRuntime.Start(nameof(SA2), "sonic2app", RPC);

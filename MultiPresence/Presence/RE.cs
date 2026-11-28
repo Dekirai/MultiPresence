@@ -6,14 +6,14 @@ namespace MultiPresence.Presence
 {
     public class RE
     {
-        private static DiscordRpcClient? discord;
+        private static PresenceClient? discord;
         private static DiscordStatusUpdater? updater;
 
         public static void DoAction()
         {
             MemoryReader.Reset();
             ProcessMonitor.TryAttach("bhd");
-            discord = new DiscordRpcClient("1212466561068171294");
+            discord = new PresenceClient("1212466561068171294");
             InitializeDiscord();
             updater = new DiscordStatusUpdater("Assets/config/Resident Evil 1.json");
             PresenceRuntime.Start(nameof(RE), "bhd", RPC);

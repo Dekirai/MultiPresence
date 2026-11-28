@@ -6,12 +6,12 @@ namespace MultiPresence.Presence
 {
     public class RM
     {
-        private static DiscordRpcClient? discord;
+        private static PresenceClient? discord;
         private static DiscordStatusUpdater? updater;
         public static void DoAction()
         {
             GetPID();
-            discord = new DiscordRpcClient("1472904074314645658");
+            discord = new PresenceClient("1472904074314645658");
             InitializeDiscord();
             updater = new DiscordStatusUpdater("Assets/config/Rayman.json");
             PresenceRuntime.Start(nameof(RM), "rayman30th", RPC);

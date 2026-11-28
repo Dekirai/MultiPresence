@@ -10,7 +10,7 @@ namespace MultiPresence.Presence
     {
         private const string GameName = "Hogwarts Legacy";
         private const string ProcessName = "HogwartsLegacy";
-        private static DiscordRpcClient? discord;
+        private static PresenceClient? discord;
         private static DiscordStatusUpdater? updater;
         private static DateTime nextWarning;
 
@@ -19,7 +19,7 @@ namespace MultiPresence.Presence
             MemoryReader.Reset();
             nextWarning = DateTime.MinValue;
             GetPID();
-            discord = new DiscordRpcClient("1324797968682979481");
+            discord = new PresenceClient("1324797968682979481");
             InitializeDiscord();
             updater = new DiscordStatusUpdater("Assets/Config/Hogwarts Legacy.json");
             PresenceRuntime.Start(nameof(HL), ProcessName, RPC);

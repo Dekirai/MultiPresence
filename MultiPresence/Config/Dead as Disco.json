@@ -1,0 +1,54 @@
+{
+    "Games": {
+        "Dead as Disco": {
+            "Default": {
+                "Details": "In Main Menu",
+                "State": "",
+                "LargeAsset": "logo",
+                "SmallAsset": "",
+                "LargeAssetText": "Dead as Disco",
+                "SmallAssetText": "",
+                "Button1Text": "",
+                "Button1URL": "",
+                "Button2Text": "",
+                "Button2URL": ""
+            },
+            "Ingame": {
+                "Details": "{song}",
+                "State": "Score: {score}{bpmdisplay}{timeleftdisplay}",
+                "LargeAsset": "logo",
+                "SmallAsset": "",
+                "LargeAssetText": "Dead as Disco",
+                "SmallAssetText": "",
+                "Button1Text": "",
+                "Button1URL": "",
+                "Button2Text": "",
+                "Button2URL": ""
+            },
+            "Paused": {
+                "Details": "{song}",
+                "State": "Paused | Score: {score}{timeleftdisplay}",
+                "LargeAsset": "logo",
+                "SmallAsset": "",
+                "LargeAssetText": "Dead as Disco",
+                "SmallAssetText": "",
+                "Button1Text": "",
+                "Button1URL": "",
+                "Button2Text": "",
+                "Button2URL": ""
+            },
+            "Hub": {
+                "Details": "In the Dive Bar",
+                "State": "",
+                "LargeAsset": "logo",
+                "SmallAsset": "",
+                "LargeAssetText": "Dead as Disco",
+                "SmallAssetText": "",
+                "Button1Text": "",
+                "Button1URL": "",
+                "Button2Text": "",
+                "Button2URL": ""
+            }
+        }
+    }
+}

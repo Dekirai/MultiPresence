@@ -6,12 +6,12 @@ namespace MultiPresence.Presence
 {
     public class GBFR
     {
-        private static DiscordRpcClient? discord;
+        private static PresenceClient? discord;
         private static DiscordStatusUpdater? updater;
         public static void DoAction()
         {
             GetPID();
-            discord = new DiscordRpcClient("1426303485208559616");
+            discord = new PresenceClient("1426303485208559616");
             InitializeDiscord();
             updater = new DiscordStatusUpdater("Assets/config/Granblue Fantasy Relink.json");
             PresenceRuntime.Start(nameof(GBFR), "granblue_fantasy_relink", RPC);

@@ -10,7 +10,7 @@ namespace MultiPresence.Presence
     {
         private const string ProcessName = "SHf-Win64-Shipping";
         private const string GameName = "SILENT HILL f";
-        private static DiscordRpcClient? discord;
+        private static PresenceClient? discord;
         private static DiscordStatusUpdater? updater;
         private static DateTime nextWarning;
 
@@ -19,7 +19,7 @@ namespace MultiPresence.Presence
             MemoryReader.Reset();
             nextWarning = DateTime.MinValue;
             GetPID();
-            discord = new DiscordRpcClient("1459970389064290304");
+            discord = new PresenceClient("1459970389064290304");
             InitializeDiscord();
             updater = new DiscordStatusUpdater("Assets/Config/SILENT HILL f.json");
             PresenceRuntime.Start(nameof(SHF), ProcessName, RPC);

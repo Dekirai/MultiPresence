@@ -9,7 +9,7 @@ namespace MultiPresence.Presence
     public class SPTG
     {
         private const string GameName = "Scott Pilgrim vs The World";
-        private static DiscordRpcClient? discord;
+        private static PresenceClient? discord;
         private static DiscordStatusUpdater? updater;
         private static DateTime nextWarning;
 
@@ -18,7 +18,7 @@ namespace MultiPresence.Presence
             MemoryReader.Reset();
             nextWarning = DateTime.MinValue;
             GetPID();
-            discord = new DiscordRpcClient("1394219480871342223");
+            discord = new PresenceClient("1394219480871342223");
             InitializeDiscord();
             updater = new DiscordStatusUpdater("Assets/Config/Scott Pilgrim vs The World.json");
             PresenceRuntime.Start(nameof(SPTG), "scott", RPC);

@@ -6,12 +6,12 @@ namespace MultiPresence.Presence
 {
     public class BL2
     {
-        private static DiscordRpcClient? discord;
+        private static PresenceClient? discord;
         private static DiscordStatusUpdater? updater;
         public static void DoAction()
         {
             GetPID();
-            discord = new DiscordRpcClient("1486344469862420611");
+            discord = new PresenceClient("1486344469862420611");
             InitializeDiscord();
             updater = new DiscordStatusUpdater("Assets/config/Borderlands 2.json");
             PresenceRuntime.Start(nameof(BL2), "Borderlands2", RPC);

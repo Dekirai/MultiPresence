@@ -6,12 +6,12 @@ namespace MultiPresence.Presence
 {
     public class P4G
     {
-        private static DiscordRpcClient? discord;
+        private static PresenceClient? discord;
         private static DiscordStatusUpdater? updater;
         public static void DoAction()
         {
             GetPID();
-            discord = new DiscordRpcClient("1388911702321664031");
+            discord = new PresenceClient("1388911702321664031");
             InitializeDiscord();
             updater = new DiscordStatusUpdater("Assets/config/Persona 4 Golden.json");
             PresenceRuntime.Start(nameof(P4G), "p4g", RPC);

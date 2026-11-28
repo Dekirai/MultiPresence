@@ -10,7 +10,7 @@ namespace MultiPresence.Presence
     {
         private const string GameName = "Marvel's Spider-Man 2";
         private const string ProcessName = "Spider-Man2";
-        private static DiscordRpcClient? discord;
+        private static PresenceClient? discord;
         private static DiscordStatusUpdater? updater;
         private static DateTime nextWarning;
 
@@ -19,7 +19,7 @@ namespace MultiPresence.Presence
             MemoryReader.Reset();
             nextWarning = DateTime.MinValue;
             GetPID();
-            discord = new DiscordRpcClient("1337729691951431795");
+            discord = new PresenceClient("1566075815274217522");
             InitializeDiscord();
             updater = new DiscordStatusUpdater("Assets/Config/Marvel's Spider-Man 2.json");
             PresenceRuntime.Start(nameof(MSM2), ProcessName, RPC);

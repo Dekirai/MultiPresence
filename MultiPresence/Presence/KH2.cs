@@ -7,7 +7,7 @@ namespace MultiPresence.Presence
 {
     public class KH2
     {
-        private static DiscordRpcClient? discord;
+        private static PresenceClient? discord;
         private static DiscordStatusUpdater? updater;
         private static readonly Dictionary<string, (string Pattern, int Operand, int Length)> patterns = new Dictionary<string, (string, int, int)>
         {
@@ -28,7 +28,7 @@ namespace MultiPresence.Presence
         {
             ResetAddresses();
             GetPID();
-            discord = new DiscordRpcClient("826145131152408625");
+            discord = new PresenceClient("826145131152408625");
             InitializeDiscord();
             updater = new DiscordStatusUpdater("Assets/config/Kingdom Hearts II.json");
             PresenceRuntime.Start(nameof(KH2), "KINGDOM HEARTS II FINAL MIX", RPC);

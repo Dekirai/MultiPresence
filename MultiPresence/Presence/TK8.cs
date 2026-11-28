@@ -10,7 +10,7 @@ namespace MultiPresence.Presence
     {
         private const string ProcessName = "Polaris-Win64-Shipping";
         private const string GameName = "TEKKEN 8";
-        private static DiscordRpcClient? discord;
+        private static PresenceClient? discord;
         private static DiscordStatusUpdater? updater;
         private static DateTime nextWarning;
 
@@ -19,7 +19,7 @@ namespace MultiPresence.Presence
             MemoryReader.Reset();
             nextWarning = DateTime.MinValue;
             GetPID();
-            discord = new DiscordRpcClient("1569375240146915338");
+            discord = new PresenceClient("1569375240146915338");
             InitializeDiscord();
             updater = new DiscordStatusUpdater("Assets/Config/TEKKEN 8.json");
             PresenceRuntime.Start(nameof(TK8), ProcessName, RPC);

@@ -6,13 +6,13 @@ namespace MultiPresence.Presence
 {
     public class DMC3
     {
-        private static DiscordRpcClient? discord;
+        private static PresenceClient? discord;
         private static DiscordStatusUpdater? updater;
         public static async Task DoAction()
         {
             await Task.Delay(5000);
             GetPID();
-            discord = new DiscordRpcClient("1358354576310534247");
+            discord = new PresenceClient("1358354576310534247");
             InitializeDiscord();
             updater = new DiscordStatusUpdater("Assets/config/Devil May Cry 3.json");
             PresenceRuntime.Start(nameof(DMC3), "dmc3", RPC);

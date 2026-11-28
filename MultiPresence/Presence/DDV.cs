@@ -10,7 +10,7 @@ namespace MultiPresence.Presence
     {
         private const string ProcessName = "ddv";
         private const string GameName = "Disney Dreamlight Valley";
-        private static DiscordRpcClient? discord;
+        private static PresenceClient? discord;
         private static DiscordStatusUpdater? updater;
         private static DateTime nextWarning;
 
@@ -19,7 +19,7 @@ namespace MultiPresence.Presence
             MemoryReader.Reset();
             nextWarning = DateTime.MinValue;
             GetPID();
-            discord = new DiscordRpcClient("1563798798738923562");
+            discord = new PresenceClient("1563798798738923562");
             InitializeDiscord();
             updater = new DiscordStatusUpdater("Assets/Config/Disney Dreamlight Valley.json");
             PresenceRuntime.Start(nameof(DDV), ProcessName, RPC);

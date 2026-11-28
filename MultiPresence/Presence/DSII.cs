@@ -6,12 +6,12 @@ namespace MultiPresence.Presence
 {
     public class DSII
     {
-        private static DiscordRpcClient? discord;
+        private static PresenceClient? discord;
         private static DiscordStatusUpdater? updater;
         public static void DoAction()
         {
             GetPID();
-            discord = new DiscordRpcClient("1344011274803220542");
+            discord = new PresenceClient("1344011274803220542");
             InitializeDiscord();
             updater = new DiscordStatusUpdater("Assets/config/Dark Souls II.json");
             PresenceRuntime.Start(nameof(DSII), "DarkSoulsII", RPC);

@@ -7,12 +7,12 @@ namespace MultiPresence.Presence
 {
     public class RE6
     {
-        private static DiscordRpcClient? discord;
+        private static PresenceClient? discord;
         private static DiscordStatusUpdater? updater;
         public static void DoAction()
         {
             GetPID();
-            discord = new DiscordRpcClient("1212349543463518268");
+            discord = new PresenceClient("1212349543463518268");
             InitializeDiscord();
             updater = new DiscordStatusUpdater("Assets/config/Resident Evil 6.json");
             PresenceRuntime.Start(nameof(RE6), "BH6", RPC);

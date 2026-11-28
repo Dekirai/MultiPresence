@@ -7,12 +7,12 @@ namespace MultiPresence.Presence
 {
     public class MMBN1
     {
-        private static DiscordRpcClient? discord;
+        private static PresenceClient? discord;
         private static DiscordStatusUpdater? updater;
         public static void DoAction()
         {
             GetPID();
-            discord = new DiscordRpcClient("1434620367053525092");
+            discord = new PresenceClient("1434620367053525092");
             InitializeDiscord();
             updater = new DiscordStatusUpdater("Assets/config/Mega Man Battle Network.json");
             PresenceRuntime.Start(nameof(MMBN1), "MMBN_LC1", RPC);

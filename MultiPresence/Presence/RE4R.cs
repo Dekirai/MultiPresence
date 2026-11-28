@@ -17,16 +17,27 @@ namespace MultiPresence.Presence
         private const string PurposePattern = "48 8B 15 ?? ?? ?? ?? 48 8B CB E8 ?? ?? ?? ?? 4C 8B 05 ?? ?? ?? ?? 48 8D 4D 07 44 8B C8 48 8B D3";
         private const string MercenariesPattern = "4C 8B 0D ?? ?? ?? ?? 4C 8B C7 48 8B 15 ?? ?? ?? ?? 48 8B CE 48 8B 1D ?? ?? ?? ?? 44 88 74 24 20 E8 ?? ?? ?? ?? 4C 8B C0 48 8B D3 48 8B CE E8 ?? ?? ?? ?? 4C 8B 0D ?? ?? ?? ??";
         private const string ScoreLayoutPattern = "48 8B 42 18 48 63 C8 48 8B 40 10 48 99 48 F7 F9 C3 CC CC CC CC CC CC CC CC CC CC CC CC CC CC CC";
-        private static DiscordRpcClient? discord;
+        private const uint LevelMapManagerType = 0xADB6F011;
+        private const uint LevelMapCatalogType = 0x37522FD9;
+        private const uint PointsTableType = 0xAD3F90D4;
+        private const uint PointsType = 0xF2204998;
+        private const uint PointTextType = 0xC2DFB68B;
+        private const uint MapToSectionTableType = 0xC7791174;
+        private const uint MapToSectionType = 0x3B4C96D4;
+        private const uint SectionType = 0x482985CD;
+        private static PresenceClient? discord;
         private static DiscordStatusUpdater? updater;
         private static int cachedProcessId, cachedModuleSize;
         private static ulong cachedModuleBase, characterSlot, campaignSlot, flowSlot, mapSlot, levelMapSlot, purposeSlot, mercenariesSlot, mercenaryCallbackSlot;
+        private static ulong cachedCatalog, cachedPoints, cachedMapSections;
+        private static Dictionary<int, int> stageScenes = [];
+        private static Dictionary<int, string[]> stageLabels = [];
         private static DateTime nextScan;
         public static void DoAction()
         {
             ResetAddresses();
             GetPID();
-            discord = new DiscordRpcClient("1343156987021754399");
+            discord = new PresenceClient("1343156987021754399");
             InitializeDiscord();
             updater = new DiscordStatusUpdater("Assets/config/Resident Evil 4 Remake.json");
             PresenceRuntime.Start(nameof(RE4R), "re4", RPC);
@@ -90,8 +101,7 @@ namespace MultiPresence.Presence
 
             var mode = GetMode(snapshot.CampaignKey);
             var chapter = await Chapters.GetChapter(snapshot.ChapterId);
-            var mainChapter = mode == "Main Story" && int.TryParse(chapter, out var number) ? number : 0;
-            var location = Locations.Get(snapshot.StageId, snapshot.SectionId, 0, mainChapter, snapshot.SectionId > 0);
+            var location = Locations.Get(snapshot.LocationScene, snapshot.LocationRoom);
             var mercMap = snapshot.MercenaryStage is >= 0 and <= 3 ? new[]
             {
                 "Village",
@@ -163,7 +173,7 @@ namespace MultiPresence.Presence
             });
         }
 
-        private sealed record Snapshot(bool IsInGame, int CampaignKey, int ChapterId, int DifficultyId, int CharacterId, int StageId, int SectionId, int SectionGroup, int MapSceneId, int Health, int MaxHealth, int ObjectiveId, Guid ObjectiveGuid, int Score, int MercenaryCharacter = -1, int MercenaryCostume = -1, int MercenaryStage = -1);
+        private sealed record Snapshot(bool IsInGame, int CampaignKey, int ChapterId, int DifficultyId, int CharacterId, int StageId, int SectionId, int SectionGroup, int MapSceneId, int Health, int MaxHealth, int ObjectiveId, Guid ObjectiveGuid, int Score, int MercenaryCharacter = -1, int MercenaryCostume = -1, int MercenaryStage = -1, int LocationScene = 0, string LocationRoom = "");
         private static Snapshot EmptySnapshot()
         {
             return new Snapshot(false, 0, 0, 0, -1, -1, -1, -1, 0, 0, 0, 0, Guid.Empty, 0);
@@ -206,7 +216,7 @@ namespace MultiPresence.Presence
 
             var stageId = ReadInt(player + 0x1A8);
             var sections = Follow(levelMapSlot, 0x20);
-            var section = sections != 0 && ReadInt(sections + 0x1C)is> 0 and <= 4 ? Pointer(sections + 0x20) : 0;
+            var (sectionId, sectionGroup) = ReadCurrentSection(sections);
             var map = Pointer(mapSlot);
             var purpose = Follow(purposeSlot, 0x10);
             var objectiveId = purpose == 0 ? 0 : ReadInt(purpose + 0x10);
@@ -258,8 +268,9 @@ namespace MultiPresence.Presence
                 }
             }
 
-            var snapshot = new Snapshot(true, campaignKey, ReadInt(campaign + 0x30), ReadInt(campaign + 0x28), ReadInt(player + 0x38), stageId, section == 0 ? -1 : ReadInt(section + 0x10), section == 0 ? -1 : ReadInt(section + 0x14), map == 0 ? 0 : ReadInt(map + 0x78), health, maxHealth, objectiveId, objectiveGuid, score, mercenaryCharacter, mercenaryCostume, mercenaryStage);
-            if (flow != Pointer(flowSlot) || !IsInGame(flow) || campaign != Pointer(campaignSlot) || player != Follow(characterSlot, 0x90, 0x40) || hp != Pointer(player + 0x148) || snapshot.CampaignKey != ReadInt(campaign + 0x20) || snapshot.ChapterId != ReadInt(campaign + 0x30) || stageId != ReadInt(player + 0x1A8) || sections != Follow(levelMapSlot, 0x20) || (section != 0 && (section != Pointer(sections + 0x20) || snapshot.SectionId != ReadInt(section + 0x10))) || purpose != Follow(purposeSlot, 0x10) || (purpose != 0 && (objectiveId != ReadInt(purpose + 0x10) || objectiveGuid != Hypervisor.Read<Guid>(purpose + 0x18, true))))
+            var (locationScene, locationRoom) = ReadLocation(stageId);
+            var snapshot = new Snapshot(true, campaignKey, ReadInt(campaign + 0x30), ReadInt(campaign + 0x28), ReadInt(player + 0x38), stageId, sectionId, sectionGroup, map == 0 ? 0 : ReadInt(map + 0x78), health, maxHealth, objectiveId, objectiveGuid, score, mercenaryCharacter, mercenaryCostume, mercenaryStage, locationScene, locationRoom);
+            if (flow != Pointer(flowSlot) || !IsInGame(flow) || campaign != Pointer(campaignSlot) || player != Follow(characterSlot, 0x90, 0x40) || hp != Pointer(player + 0x148) || snapshot.CampaignKey != ReadInt(campaign + 0x20) || snapshot.ChapterId != ReadInt(campaign + 0x30) || stageId != ReadInt(player + 0x1A8) || sections != Follow(levelMapSlot, 0x20) || purpose != Follow(purposeSlot, 0x10) || (purpose != 0 && (objectiveId != ReadInt(purpose + 0x10) || objectiveGuid != Hypervisor.Read<Guid>(purpose + 0x18, true))))
             {
                 throw new InvalidDataException("RE4: scene changed during the read; retry next poll.");
             }
@@ -316,6 +327,151 @@ namespace MultiPresence.Presence
             }
 
             throw new InvalidDataException("RE4: unrecognized game-state getter.");
+        }
+
+        private static (int Id, int Group) ReadCurrentSection(ulong sections)
+        {
+            for (var attempt = 0; attempt < 3; attempt++)
+            {
+                var section = sections != 0 && ReadInt(sections + 0x1C) is > 0 and <= 4 ? Pointer(sections + 0x20) : 0;
+                if (section == 0)
+                {
+                    return (-1, -1);
+                }
+
+                if (!ManagedTypeIs(section, SectionType))
+                {
+                    continue;
+                }
+
+                var id = ReadInt(section + 0x10);
+                var group = ReadInt(section + 0x14);
+                if (Pointer(sections + 0x20) == section && ManagedTypeIs(section, SectionType))
+                {
+                    return (id, group);
+                }
+            }
+
+            return (-1, -1);
+        }
+
+        private static (int Scene, string Room) ReadLocation(int stageId)
+        {
+            var manager = Pointer(levelMapSlot);
+            if (manager == 0)
+            {
+                return (0, "");
+            }
+
+            if (!ManagedTypeIs(manager, LevelMapManagerType))
+            {
+                throw new InvalidDataException("RE4: invalid level map manager.");
+            }
+
+            var catalog = Pointer(manager + 0x10);
+            if (catalog == 0)
+            {
+                return (0, "");
+            }
+
+            if (!ManagedTypeIs(catalog, LevelMapCatalogType))
+            {
+                throw new InvalidDataException("RE4: invalid level map catalog.");
+            }
+
+            var points = Pointer(catalog + 0x20);
+            var mapSections = Pointer(catalog + 0x28);
+            if (catalog != cachedCatalog || points != cachedPoints || mapSections != cachedMapSections)
+            {
+                LoadMapTables(points, mapSections);
+                cachedCatalog = catalog;
+                cachedPoints = points;
+                cachedMapSections = mapSections;
+            }
+
+            return (stageScenes.GetValueOrDefault(stageId), stageLabels.TryGetValue(stageId, out var labels) && labels.Length == 1 ? labels[0] : "");
+        }
+
+        private static void LoadMapTables(ulong points, ulong mapSections)
+        {
+            if (!ManagedTypeIs(points, PointsTableType) || !ManagedTypeIs(mapSections, MapToSectionTableType))
+            {
+                throw new InvalidDataException("RE4: invalid level map tables.");
+            }
+
+            var scenes = new Dictionary<int, int>();
+            foreach (var entry in ReadObjectArray(Pointer(mapSections + 0x20), MapToSectionType, 256))
+            {
+                var scene = ReadInt(entry + 0x20);
+                foreach (var section in ReadObjectArray(Pointer(entry + 0x28), SectionType, 4096))
+                {
+                    var stage = ReadInt(section + 0x10);
+                    scenes[stage] = scenes.TryGetValue(stage, out var known) && known != scene ? 0 : scene;
+                }
+            }
+
+            var labels = new Dictionary<int, HashSet<string>>();
+            foreach (var group in ReadObjectArray(Pointer(points + 0x20), PointsType, 256))
+            {
+                foreach (var point in ReadObjectArray(Pointer(group + 0x20), PointTextType, 4096))
+                {
+                    var name = Locations.GetName(Hypervisor.Read<Guid>(point + 0x40, true));
+                    if (name.Length == 0)
+                    {
+                        continue;
+                    }
+
+                    var stage = ReadInt(point + 0x14);
+                    if (!labels.TryGetValue(stage, out var names))
+                    {
+                        labels[stage] = names = [];
+                    }
+
+                    names.Add(name);
+                }
+            }
+
+            stageScenes = scenes;
+            stageLabels = labels.ToDictionary(pair => pair.Key, pair => pair.Value.ToArray());
+        }
+
+        private static ulong[] ReadObjectArray(ulong array, uint type, int maximum)
+        {
+            if (array == 0)
+            {
+                return [];
+            }
+
+            var count = ReadInt(array + 0x1C);
+            if (count < 0 || count > maximum)
+            {
+                throw new InvalidDataException("RE4: invalid level map array.");
+            }
+
+            var bytes = Hypervisor.ReadArray(array + 0x20, count * 8, true);
+            var items = new ulong[count];
+            for (var index = 0; index < count; index++)
+            {
+                items[index] = BitConverter.ToUInt64(bytes, index * 8);
+                if (!ManagedTypeIs(items[index], type))
+                {
+                    throw new InvalidDataException("RE4: invalid level map entry.");
+                }
+            }
+
+            return items;
+        }
+
+        private static bool ManagedTypeIs(ulong instance, uint expectedHash)
+        {
+            if (instance == 0)
+            {
+                return false;
+            }
+
+            var info = Pointer(instance);
+            var type = info == 0 ? 0 : Pointer(info);
+            return type != 0 && Hypervisor.Read<uint>(type + 0x18, true) == expectedHash;
         }
 
         private static string GetMode(int key)
@@ -393,6 +549,9 @@ namespace MultiPresence.Presence
         {
             cachedProcessId = cachedModuleSize = 0;
             cachedModuleBase = characterSlot = campaignSlot = flowSlot = mapSlot = levelMapSlot = purposeSlot = mercenariesSlot = mercenaryCallbackSlot = 0;
+            cachedCatalog = cachedPoints = cachedMapSections = 0;
+            stageScenes = [];
+            stageLabels = [];
             nextScan = DateTime.MinValue;
         }
 

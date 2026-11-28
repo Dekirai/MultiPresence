@@ -1,5 +1,6 @@
 using DiscordRPC;
 using MultiPresence.Infrastructure;
+using MultiPresence.Runtime;
 
 namespace MultiPresence;
 
@@ -15,7 +16,7 @@ public static class PlaceholderHelper
     }
 
     public static void UpdateDiscordStatus(
-        DiscordRpcClient? discord,
+        PresenceClient? discord,
         DiscordStatusUpdater? updater,
         string gameName,
         Dictionary<string, object> placeholders,

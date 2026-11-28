@@ -9,7 +9,7 @@ namespace MultiPresence.Presence
 {
     public class FFVIIRB
     {
-        private static DiscordRpcClient? discord;
+        private static PresenceClient? discord;
         private static DiscordStatusUpdater? updater;
         private const string namesAddressPattern = "48 8D 05 ?? ?? ?? ?? EB ?? 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? C6 05 ?? ?? ?? ?? 01 8B 80 40 09 01 00";
         private const string modeSlotPattern = "48 8B 1D ?? ?? ?? ?? 48 85 DB 74 ?? 48 8B 9B 88 02 00 00 48 85 DB 74 ??";
@@ -52,7 +52,7 @@ namespace MultiPresence.Presence
         {
             ResetAddresses();
             GetPID();
-            discord = new DiscordRpcClient("1332349500572045312");
+            discord = new PresenceClient("1332349500572045312");
             InitializeDiscord();
             updater = new DiscordStatusUpdater("Assets/config/Final Fantasy VII Rebirth.json");
             PresenceRuntime.Start(nameof(FFVIIRB), "ff7rebirth_", RPC);

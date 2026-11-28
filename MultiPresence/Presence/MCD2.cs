@@ -8,7 +8,7 @@ namespace MultiPresence.Presence
 {
     public class MCD2
     {
-        private static DiscordRpcClient? discord;
+        private static PresenceClient? discord;
         private static DiscordStatusUpdater? updater;
         private const string ProcessName = "Dungeons-Win64-Shipping";
         private const string GameName = "Minecraft Dungeons II";
@@ -25,7 +25,7 @@ namespace MultiPresence.Presence
         {
             ResetAddresses();
             GetPID();
-            discord = new DiscordRpcClient("1563088056142008380");
+            discord = new PresenceClient("1563088056142008380");
             InitializeDiscord();
             updater = new DiscordStatusUpdater("Assets/Config/Minecraft Dungeons II.json");
             PresenceRuntime.Start(nameof(MCD2), ProcessName, RPC);

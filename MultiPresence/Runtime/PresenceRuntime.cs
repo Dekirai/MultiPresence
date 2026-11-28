@@ -216,7 +216,7 @@ public static class PresenceRuntime
 
             foreach (var field in owner.GetFields(BindingFlags.Static | BindingFlags.NonPublic | BindingFlags.Public))
             {
-                if ((field.FieldType == typeof(DiscordRpcClient) || field.FieldType == typeof(DiscordStatusUpdater)) &&
+                if ((field.FieldType == typeof(PresenceClient) || field.FieldType == typeof(DiscordStatusUpdater)) &&
                     field.GetValue(null) is IDisposable resource)
                 {
                     resources.TryAdd(field, resource);
@@ -228,7 +228,7 @@ public static class PresenceRuntime
         {
             foreach (var (field, resource) in resources)
             {
-                if (resource is DiscordRpcClient client && client.IsInitialized && !client.IsDisposed)
+                if (resource is PresenceClient client && client.IsInitialized && !client.IsDisposed)
                 {
                     try
                     {

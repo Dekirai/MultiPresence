@@ -8,7 +8,7 @@ namespace MultiPresence.Presence
 {
     public class POKEONE
     {
-        private static DiscordRpcClient? discord;
+        private static PresenceClient? discord;
         private static DiscordStatusUpdater? updater;
         private static DateTime nextWarning;
 
@@ -17,7 +17,7 @@ namespace MultiPresence.Presence
             MemoryReader.Reset();
             nextWarning = DateTime.MinValue;
             GetPID();
-            discord = new DiscordRpcClient("1556140941792903248");
+            discord = new PresenceClient("1556140941792903248");
             InitializeDiscord();
             updater = new DiscordStatusUpdater("Assets/Config/PokeOne.json");
             PresenceRuntime.Start(nameof(POKEONE), "PokeOne", RPC);

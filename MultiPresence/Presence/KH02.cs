@@ -9,7 +9,7 @@ namespace MultiPresence.Presence
 {
     public class KH02
     {
-        private static DiscordRpcClient? discord;
+        private static PresenceClient? discord;
         private static DiscordStatusUpdater? updater;
         private const string ProcessName = "KINGDOM HEARTS 0.2 Birth by Sleep";
         private const string GameName = "Kingdom Hearts 0.2 Birth by Sleep";
@@ -42,7 +42,7 @@ namespace MultiPresence.Presence
         {
             ResetAddresses();
             GetPID();
-            discord = new DiscordRpcClient("1562380887138631770");
+            discord = new PresenceClient("1562380887138631770");
             InitializeDiscord();
             updater = new DiscordStatusUpdater("Assets/Config/Kingdom Hearts 0.2 Birth by Sleep.json");
             PresenceRuntime.Start(nameof(KH02), ProcessName, RPC);

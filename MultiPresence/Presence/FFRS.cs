@@ -10,7 +10,7 @@ namespace MultiPresence.Presence
     {
         private const string ProcessName = "FFRS-Win64-Shipping";
         private const string GameName = "FINAL FANTASY RESONANCE";
-        private static DiscordRpcClient? discord;
+        private static PresenceClient? discord;
         private static DiscordStatusUpdater? updater;
         private static DateTime nextWarning;
 
@@ -19,7 +19,7 @@ namespace MultiPresence.Presence
             MemoryReader.Reset();
             nextWarning = DateTime.MinValue;
             GetPID();
-            discord = new DiscordRpcClient("1572684677343609012");
+            discord = new PresenceClient("1572684677343609012");
             InitializeDiscord();
             updater = new DiscordStatusUpdater("Assets/Config/FINAL FANTASY RESONANCE.json");
             PresenceRuntime.Start(nameof(FFRS), ProcessName, RPC);

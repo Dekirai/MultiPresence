@@ -6,12 +6,12 @@ namespace MultiPresence.Presence
 {
     public class MMX5
     {
-        private static DiscordRpcClient? discord;
+        private static PresenceClient? discord;
         private static DiscordStatusUpdater? updater;
         public static void DoAction()
         {
             GetPID();
-            discord = new DiscordRpcClient("1434181145234374837");
+            discord = new PresenceClient("1434181145234374837");
             InitializeDiscord();
             updater = new DiscordStatusUpdater("Assets/config/Mega Man X5.json");
             PresenceRuntime.Start(nameof(MMX5), "RXC2", RPC);

@@ -7,7 +7,7 @@ namespace MultiPresence.Presence
 {
     public class FFVIIR
     {
-        private static DiscordRpcClient? discord;
+        private static PresenceClient? discord;
         private static DiscordStatusUpdater? updater;
         private static DateTime nextWarning;
 
@@ -16,7 +16,7 @@ namespace MultiPresence.Presence
             MemoryReader.Reset();
             nextWarning = DateTime.MinValue;
             GetPID();
-            discord = new DiscordRpcClient("1270065791957471242");
+            discord = new PresenceClient("1270065791957471242");
             InitializeDiscord();
             updater = new DiscordStatusUpdater("Assets/Config/Final Fantasy VII Remake.json");
             PresenceRuntime.Start(nameof(FFVIIR), "ff7remake_", RPC);

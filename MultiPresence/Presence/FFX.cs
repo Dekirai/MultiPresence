@@ -6,13 +6,13 @@ namespace MultiPresence.Presence
 {
     public class FFX
     {
-        private static DiscordRpcClient? discord;
+        private static PresenceClient? discord;
         private static DiscordStatusUpdater? updater;
         public static async Task DoAction()
         {
             await Task.Delay(10000);
             GetPID();
-            discord = new DiscordRpcClient("1457341286649565339");
+            discord = new PresenceClient("1457341286649565339");
             InitializeDiscord();
             updater = new DiscordStatusUpdater("Assets/config/Final Fantasy X.json");
             PresenceRuntime.Start(nameof(FFX), "FFX", RPC);

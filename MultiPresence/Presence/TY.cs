@@ -7,13 +7,13 @@ namespace MultiPresence.Presence
 {
     public class TY
     {
-        private static DiscordRpcClient? discord;
+        private static PresenceClient? discord;
         private static DiscordStatusUpdater? updater;
         public static string[]? levelvalue = null;
         public static void DoAction()
         {
             GetPID();
-            discord = new DiscordRpcClient("983292674863943720");
+            discord = new PresenceClient("983292674863943720");
             InitializeDiscord();
             updater = new DiscordStatusUpdater("Assets/config/TY the Tasmanian Tiger.json");
             PresenceRuntime.Start(nameof(TY), "TY", RPC);

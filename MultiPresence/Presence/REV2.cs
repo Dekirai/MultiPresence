@@ -7,7 +7,7 @@ namespace MultiPresence.Presence
 {
     public class REV2
     {
-        private static DiscordRpcClient? discord;
+        private static PresenceClient? discord;
         private static DiscordStatusUpdater? updater;
         private static DateTime nextWarning;
 
@@ -16,7 +16,7 @@ namespace MultiPresence.Presence
             MemoryReader.Reset();
             nextWarning = DateTime.MinValue;
             ProcessMonitor.TryAttach("rerev2");
-            discord = new DiscordRpcClient("1213180163446149121");
+            discord = new PresenceClient("1213180163446149121");
             InitializeDiscord();
             updater = new DiscordStatusUpdater("Assets/config/Resident Evil Revelations 2.json", "Resident Evil Revelations 2", "Campaign");
             PresenceRuntime.Start(nameof(REV2), "rerev2", RPC);

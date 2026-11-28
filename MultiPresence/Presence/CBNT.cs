@@ -6,12 +6,12 @@ namespace MultiPresence.Presence
 {
     public class CBNT
     {
-        private static DiscordRpcClient? discord;
+        private static PresenceClient? discord;
         private static DiscordStatusUpdater? updater;
         public static void DoAction()
         {
             GetPID();
-            discord = new DiscordRpcClient("1396527703255027785");
+            discord = new PresenceClient("1396527703255027785");
             InitializeDiscord();
             updater = new DiscordStatusUpdater("Assets/config/Crash Bandicoot N. Sane Trilogy.json");
             PresenceRuntime.Start(nameof(CBNT), "CrashBandicootNSaneTrilogy", RPC);

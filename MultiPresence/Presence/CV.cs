@@ -6,12 +6,12 @@ namespace MultiPresence.Presence
 {
     public class CV
     {
-        private static DiscordRpcClient? discord;
+        private static PresenceClient? discord;
         private static DiscordStatusUpdater? updater;
         public static void DoAction()
         {
             GetPID();
-            discord = new DiscordRpcClient("1394051549348630548");
+            discord = new PresenceClient("1394051549348630548");
             InitializeDiscord();
             updater = new DiscordStatusUpdater("Assets/config/Code Vein.json");
             PresenceRuntime.Start(nameof(CV), "CodeVein-Win64-Shipping", RPC);

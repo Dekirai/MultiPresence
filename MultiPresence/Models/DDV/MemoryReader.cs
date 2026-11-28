@@ -49,7 +49,7 @@ namespace MultiPresence.Models.DDV
 
             m.Object(avatar, "PlayerAvatar", "Mdl.Avatar");
             m.Object(stack, "SceneStack", "Mdl.Systems");
-            var scenes = m.RequiredPointer(stack + 0x40);
+            var scenes = m.RequiredPointer(stack + 0x48);
             var count = m.ListCount(scenes, 32);
             if (count == 0)
             {
@@ -64,9 +64,9 @@ namespace MultiPresence.Models.DDV
 
             m.Object(scene, "SceneItemData", "Definitions.Items");
             var location = GameText.GetScene(m.Int(scene + 0x18));
-            if (m.Int(scene + 0x40) == 1 && m.Bool(avatar + 0x240))
+            if (m.Int(scene + 0x40) == 1 && m.Bool(avatar + 0x2A0))
             {
-                var area = GameText.GetVillageArea(m.Int(avatar + 0x244));
+                var area = GameText.GetVillageArea(m.Int(avatar + 0x2A4));
                 if (area.Length > 0)
                 {
                     location = area;
@@ -173,7 +173,7 @@ namespace MultiPresence.Models.DDV
 
         private static int? ReadMaximumEnergy(FrameRead m, ulong player, int level)
         {
-            var info = m.Pointer(player + 0x268);
+            var info = m.Pointer(player + 0x290);
             if (info == 0)
             {
                 return null;
@@ -208,7 +208,7 @@ namespace MultiPresence.Models.DDV
             }
 
             var ui = Singleton(m, "BaseUiRoot", "BaseUiRoot", "Mdl.Ui", 0, "UiRoot", "Mdl.Ui");
-            var menuStack = ui == 0 ? 0 : m.Pointer(ui + 0x2E8);
+            var menuStack = ui == 0 ? 0 : m.Pointer(ui + 0x2F0);
             if (menuStack == 0)
             {
                 return "";
@@ -222,7 +222,7 @@ namespace MultiPresence.Models.DDV
                     continue;
                 }
 
-                var tracker = m.Pointer(menu + 0x128);
+                var tracker = m.Pointer(menu + 0x138);
                 if (tracker == 0 || m.Pointer(tracker + 0x10) == 0)
                 {
                     continue;
@@ -245,7 +245,7 @@ namespace MultiPresence.Models.DDV
                     }
 
                     m.Object(objective, "MissionObjective", "Meta.Missions");
-                    var data = m.Pointer(objective + 0x70);
+                    var data = m.Pointer(objective + 0x80);
                     if (data == 0)
                     {
                         continue;

@@ -8,7 +8,7 @@ namespace MultiPresence.Presence
 {
     public class SB
     {
-        private static DiscordRpcClient? discord;
+        private static PresenceClient? discord;
         private static DiscordStatusUpdater? updater;
         private const string WorldPattern = "48 8B 0D ?? ?? ?? ?? 48 85 C9 74 33 48 8B 49 30 48 8B D6 48 85 C9 74 07 48 8B 91 68 02 00 00 0F 2E 8A 70 1F 00 00";
         private const string NamesPattern = "48 83 EC 28 80 3D ?? ?? ?? ?? 00 74 0C 48 8D 05 ?? ?? ?? ?? 48 83 C4 28 C3 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? C6 05 ?? ?? ?? ?? 01 48 83 C4 28 C3";
@@ -25,7 +25,7 @@ namespace MultiPresence.Presence
         {
             ResetAddresses();
             GetPID();
-            discord = new DiscordRpcClient("1384106213213737002");
+            discord = new PresenceClient("1384106213213737002");
             InitializeDiscord();
             updater = new DiscordStatusUpdater("Assets/Config/Stellar Blade.json");
             PresenceRuntime.Start(nameof(SB), "SB-Win64-Shipping", RPC);

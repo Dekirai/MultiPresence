@@ -8,7 +8,7 @@ namespace MultiPresence.Presence
     public class CRYO
     {
         private const string GameName = "Cryo";
-        private static DiscordRpcClient? discord;
+        private static PresenceClient? discord;
         private static DiscordStatusUpdater? updater;
         private static DateTime nextWarning;
 
@@ -17,7 +17,7 @@ namespace MultiPresence.Presence
             MemoryReader.Reset();
             nextWarning = DateTime.MinValue;
             GetPID();
-            discord = new DiscordRpcClient("1563470423520317513");
+            discord = new PresenceClient("1563470423520317513");
             InitializeDiscord();
             updater = new DiscordStatusUpdater("Assets/Config/Cryo.json");
             PresenceRuntime.Start(nameof(CRYO), GameName, RPC);

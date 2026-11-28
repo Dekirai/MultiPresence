@@ -38,7 +38,7 @@ namespace MultiPresence.Presence
         private const string PurposeDefaultGuidLayoutPattern = "48 8B 40 10 48 85 C0 0F 84 ?? ?? ?? ?? 44 8B 40 10 44 0F B7 48 14 44 0F B7 50 16 48 8B 48 18";
         private const string FlowPattern = "48 8B 15 ?? ?? ?? ?? 48 8B CB 48 85 D2 0F 84 ?? ?? ?? ?? E8 ?? ?? ?? ?? 0F B6 C8 48 8B 43 50 4C 39 70 18 0F 85 ?? ?? ?? ?? 85 C9 0F 85 ?? ?? ?? ?? 48 8B 15 ?? ?? ?? ??";
         private const string StayAreaLayoutPattern = "48 8B 96 D0 01 00 00 48 85 D2 74 ?? 48 39 7A 10 74 ?? 32 C0 EB ?? 8B 49 5C EB ??";
-        private static DiscordRpcClient? discord;
+        private static PresenceClient? discord;
         private static DiscordStatusUpdater? updater;
         private static int cachedProcessId, cachedModuleSize;
         private static ulong cachedModuleBase, playerSlot, flowSlot, objectiveSlot;
@@ -47,7 +47,7 @@ namespace MultiPresence.Presence
         {
             ResetAddresses();
             GetPID();
-            discord = new DiscordRpcClient("1467486061952372879");
+            discord = new PresenceClient("1467486061952372879");
             InitializeDiscord();
             updater = new DiscordStatusUpdater("Assets/config/Resident Evil 3 Remake.json");
             PresenceRuntime.Start(nameof(RE3R), "re3", RPC);

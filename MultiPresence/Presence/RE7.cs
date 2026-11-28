@@ -7,7 +7,7 @@ namespace MultiPresence.Presence
 {
     public class RE7
     {
-        private static DiscordRpcClient? discord;
+        private static PresenceClient? discord;
         private static DiscordStatusUpdater? updater;
         private static DateTime nextWarning;
 
@@ -16,7 +16,7 @@ namespace MultiPresence.Presence
             MemoryReader.Reset();
             nextWarning = DateTime.MinValue;
             GetPID();
-            discord = new DiscordRpcClient("1401528728567418993");
+            discord = new PresenceClient("1401528728567418993");
             InitializeDiscord();
             updater = new DiscordStatusUpdater("Assets/Config/Resident Evil 7.json");
             PresenceRuntime.Start(nameof(RE7), "re7", RPC);

@@ -8,7 +8,7 @@ namespace MultiPresence.Presence
 {
     public class CB4
     {
-        private static DiscordRpcClient? discord;
+        private static PresenceClient? discord;
         private static DiscordStatusUpdater? updater;
         private const string ProcessName = "CrashBandicoot4";
         private const string GameName = "Crash Bandicoot 4: It's About Time";
@@ -32,7 +32,7 @@ namespace MultiPresence.Presence
         {
             ResetAddresses();
             GetPID();
-            discord = new DiscordRpcClient("1395058700892377190");
+            discord = new PresenceClient("1395058700892377190");
             InitializeDiscord();
             updater = new DiscordStatusUpdater("Assets/Config/Crash Bandicoot 4.json");
             PresenceRuntime.Start(nameof(CB4), ProcessName, RPC);

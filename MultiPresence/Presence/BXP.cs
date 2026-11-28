@@ -10,7 +10,7 @@ namespace MultiPresence.Presence
     {
         private const string ProcessName = "Balls";
         private const string GameName = "BALL x PIT";
-        private static DiscordRpcClient? discord;
+        private static PresenceClient? discord;
         private static DiscordStatusUpdater? updater;
         private static DateTime nextWarning;
 
@@ -19,7 +19,7 @@ namespace MultiPresence.Presence
             MemoryReader.Reset();
             nextWarning = DateTime.MinValue;
             GetPID();
-            discord = new DiscordRpcClient("1571202130096951326");
+            discord = new PresenceClient("1571202130096951326");
             InitializeDiscord();
             updater = new DiscordStatusUpdater("Assets/Config/BALL x PIT.json");
             PresenceRuntime.Start(nameof(BXP), ProcessName, RPC);

@@ -6,12 +6,12 @@ namespace MultiPresence.Presence
 {
     public class ER
     {
-        private static DiscordRpcClient? discord;
+        private static PresenceClient? discord;
         private static DiscordStatusUpdater? updater;
         public static void DoAction()
         {
             GetPID();
-            discord = new DiscordRpcClient("1344571255453515849");
+            discord = new PresenceClient("1344571255453515849");
             InitializeDiscord();
             updater = new DiscordStatusUpdater("Assets/config/Elden Ring.json");
             PresenceRuntime.Start(nameof(ER), "eldenring", RPC);

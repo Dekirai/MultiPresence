@@ -10,7 +10,7 @@ namespace MultiPresence.Presence
     {
         private const string ProcessName = "rerev";
         private const string GameName = "Resident Evil Revelations";
-        private static DiscordRpcClient? discord;
+        private static PresenceClient? discord;
         private static DiscordStatusUpdater? updater;
         private static DateTime nextWarning;
 
@@ -19,7 +19,7 @@ namespace MultiPresence.Presence
             MemoryReader.Reset();
             nextWarning = DateTime.MinValue;
             GetPID();
-            discord = new DiscordRpcClient("1571590244606681168");
+            discord = new PresenceClient("1571590244606681168");
             InitializeDiscord();
             updater = new DiscordStatusUpdater("Assets/Config/Resident Evil Revelations.json");
             PresenceRuntime.Start(nameof(REV), ProcessName, RPC);

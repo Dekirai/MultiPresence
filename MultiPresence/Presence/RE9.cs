@@ -24,7 +24,7 @@ namespace MultiPresence.Presence
         private const string InventoryLayoutPattern = "56 57 53 48 83 EC 30 48 89 D7 48 89 CE 48 8B 02 48 89 D1 FF 50 68 48 8B 46 50 48 83 78 18 00 74 08 48 83 C4 30 5B 5F 5E C3 48 8B 1D ?? ?? ?? ??";
         private const string EquipmentLayoutPattern = "48 8B 49 50 31 C0 48 83 79 18 00 75 39 48 8B 4A 10 48 85 C9 74 30 48 83 79 10 00 74 2A 48 8B 81 10 03 00 00 48 85 C0 74 1E 48 8B 08 48 8B 09 48 3B 0D ?? ?? ?? ?? 75 0F 48 83 78 10 00 74 08 48 8B 80 60 01 00 00 C3 31 C0 C3";
         private const string InventoryUserPattern = "48 63 44 24 2C 83 F8 03 77 0D 48 8D 0D ?? ?? ?? ?? 48 8B 04 C1";
-        private static DiscordRpcClient? discord;
+        private static PresenceClient? discord;
         private static DiscordStatusUpdater? updater;
         private static int cachedProcessId, cachedModuleSize;
         private static ulong cachedModuleBase, characterSlot, difficultySlot, flowSlot, inventorySlot, guiMapSlot, objectiveSlot, difficultyOverride;
@@ -34,7 +34,7 @@ namespace MultiPresence.Presence
         {
             ResetAddresses();
             GetPID();
-            discord = new DiscordRpcClient("1479128647133560892");
+            discord = new PresenceClient("1479128647133560892");
             InitializeDiscord();
             updater = new DiscordStatusUpdater("Assets/Config/Resident Evil Requiem.json");
             PresenceRuntime.Start(nameof(RE9), "re9", RPC);

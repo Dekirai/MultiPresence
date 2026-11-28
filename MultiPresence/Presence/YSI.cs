@@ -6,14 +6,14 @@ namespace MultiPresence.Presence
 {
     public class YSI
     {
-        private static DiscordRpcClient? discord;
+        private static PresenceClient? discord;
         private static DiscordStatusUpdater? updater;
         public static string[]? levelvalue = null;
 
         public static void DoAction()
         {
             GetPID();
-            discord = new DiscordRpcClient("1435551695315927111");
+            discord = new PresenceClient("1435551695315927111");
             InitializeDiscord();
             updater = new DiscordStatusUpdater("Assets/config/Ys I Chronicles.json");
             PresenceRuntime.Start(nameof(YSI), "ys1plus", RPC);

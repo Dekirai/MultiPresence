@@ -7,13 +7,13 @@ namespace MultiPresence.Presence
 {
     public class MSMMMM
     {
-        private static DiscordRpcClient? discord;
+        private static PresenceClient? discord;
         private static DiscordStatusUpdater? updater;
 
         public static void DoAction()
         {
             GetPID();
-            discord = new DiscordRpcClient("1266464310360670241");
+            discord = new PresenceClient("1266464310360670241");
             InitializeDiscord();
             updater = new DiscordStatusUpdater("Assets/config/Marvel's Spider-Man Miles Morales.json");
             PresenceRuntime.Start(nameof(MSMMMM), "MilesMorales", RPC);

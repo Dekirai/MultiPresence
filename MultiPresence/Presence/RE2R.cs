@@ -15,7 +15,7 @@ namespace MultiPresence.Presence
         private const string MapPattern = "8B 05 ?? ?? ?? ?? C3 CC CC CC CC CC CC CC CC CC C6 82 30 01 00 00 00 C3";
         private const string ScenarioLayoutPattern = "48 83 EC 28 48 8B 82 A0 01 00 00 48 85 C0 75 12 45 33 C0 8D 50 38 E8 ?? ?? ?? ?? 33 C0 48 83 C4 28 C3 8B 40 1C";
         private const string StateLayoutPattern = "8B AD DC 00 00 00 48 8B DF BF 23 00 00 00 80 7C 24 40 00 74 16 49 8B D6";
-        private static DiscordRpcClient? discord;
+        private static PresenceClient? discord;
         private static DiscordStatusUpdater? updater;
         private static int cachedProcessId;
         private static ulong cachedModuleBase, playerSlot, weaponSlot, inventorySlot, flowSlot, locationAddress, mapAddress;
@@ -24,7 +24,7 @@ namespace MultiPresence.Presence
         {
             ResetAddresses();
             GetPID();
-            discord = new DiscordRpcClient("1349630099510657079");
+            discord = new PresenceClient("1349630099510657079");
             InitializeDiscord();
             updater = new DiscordStatusUpdater("Assets/config/Resident Evil 2 Remake.json");
             PresenceRuntime.Start(nameof(RE2R), "re2", RPC);

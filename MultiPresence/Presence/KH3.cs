@@ -10,7 +10,7 @@ namespace MultiPresence.Presence
 {
     public class KH3
     {
-        private static DiscordRpcClient? discord;
+        private static PresenceClient? discord;
         private static DiscordStatusUpdater? updater;
         private const string WorldPattern = "80 7C 24 38 00 48 8B C8 48 8B 05 ?? ?? ?? ?? 48 0F 45 C1 48 83 C4 28 C3";
         private const string NamesPattern = "48 8B 05 ?? ?? ?? ?? 48 85 C0 75 ?? B9 08 04 00 00 48 89 5C 24 20 E8 ?? ?? ?? ?? 48 89 44 24 30";
@@ -36,7 +36,7 @@ namespace MultiPresence.Presence
         {
             ResetAddresses();
             GetPID();
-            discord = new DiscordRpcClient("827190870724837406");
+            discord = new PresenceClient("827190870724837406");
             InitializeDiscord();
             updater = new DiscordStatusUpdater("Assets/Config/Kingdom Hearts III.json");
             PresenceRuntime.Start(nameof(KH3), "KINGDOM HEARTS III", RPC);

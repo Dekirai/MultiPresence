@@ -18,6 +18,7 @@ public static class GameDetector
         ("DarkSoulsRemastered", "Dark Souls: Remastered"),
         ("DarkSoulsII", "Dark Souls II"),
         ("DarkSoulsIII", "Dark Souls III"),
+        ("PagodaSteam-Win64-Shipping", "Dead as Disco"),
         ("ddv", "Disney Dreamlight Valley"),
         ("DMC-DevilMayCry", "DmC Devil May Cry"),
         ("dmc1", "Devil May Cry"),
