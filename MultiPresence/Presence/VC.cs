@@ -18,7 +18,7 @@ namespace MultiPresence.Presence
             MemoryReader.Reset();
             nextWarning = DateTime.MinValue;
             GetPID();
-            discord = new PresenceClient("1562723812523647096");
+            discord = new PresenceClient("vampire-crawlers");
             InitializeDiscord();
             updater = new DiscordStatusUpdater("Assets/Config/Vampire Crawlers.json");
             PresenceRuntime.Start(nameof(VC), ProcessName, RPC);

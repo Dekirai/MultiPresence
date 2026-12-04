@@ -1,0 +1,78 @@
+{
+    "Games": {
+        "Scott Pilgrim EX": {
+            "Default": {
+                "Details": "In Main Menu",
+                "State": "",
+                "LargeAsset": "logo",
+                "SmallAsset": "",
+                "LargeAssetText": "Scott Pilgrim EX",
+                "SmallAssetText": "",
+                "Button1Text": "",
+                "Button1URL": "",
+                "Button2Text": "",
+                "Button2URL": ""
+            },
+            "CharacterSelect": {
+                "Details": "Character Select",
+                "State": "{mode}",
+                "LargeAsset": "logo",
+                "SmallAsset": "",
+                "LargeAssetText": "Scott Pilgrim EX",
+                "SmallAssetText": "",
+                "Button1Text": "",
+                "Button1URL": "",
+                "Button2Text": "",
+                "Button2URL": ""
+            },
+            "Adventure": {
+                "Details": "{character}{leveldisplay}{moneydisplay}",
+                "State": "{mode} | {difficulty}{locationdisplay}{playersdisplay}",
+                "LargeAsset": "logo",
+                "SmallAsset": "",
+                "LargeAssetText": "Scott Pilgrim EX",
+                "SmallAssetText": "",
+                "Button1Text": "",
+                "Button1URL": "",
+                "Button2Text": "",
+                "Button2URL": ""
+            },
+            "Arcade": {
+                "Details": "{character}{leveldisplay}",
+                "State": "{mode} | {difficulty}{stagedisplay}{playersdisplay}",
+                "LargeAsset": "logo",
+                "SmallAsset": "",
+                "LargeAssetText": "Scott Pilgrim EX",
+                "SmallAssetText": "",
+                "Button1Text": "",
+                "Button1URL": "",
+                "Button2Text": "",
+                "Button2URL": ""
+            },
+            "Training": {
+                "Details": "{mode}",
+                "State": "{character}",
+                "LargeAsset": "logo",
+                "SmallAsset": "",
+                "LargeAssetText": "Scott Pilgrim EX",
+                "SmallAssetText": "",
+                "Button1Text": "",
+                "Button1URL": "",
+                "Button2Text": "",
+                "Button2URL": ""
+            },
+            "Credits": {
+                "Details": "Credits",
+                "State": "{mode}",
+                "LargeAsset": "logo",
+                "SmallAsset": "",
+                "LargeAssetText": "Scott Pilgrim EX",
+                "SmallAssetText": "",
+                "Button1Text": "",
+                "Button1URL": "",
+                "Button2Text": "",
+                "Button2URL": ""
+            }
+        }
+    }
+}

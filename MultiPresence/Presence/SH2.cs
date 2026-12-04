@@ -19,7 +19,7 @@ namespace MultiPresence.Presence
             MemoryReader.Reset();
             nextWarning = DateTime.MinValue;
             GetPID();
-            discord = new PresenceClient("1569367946139148430");
+            discord = new PresenceClient("silent-hill-2");
             InitializeDiscord();
             updater = new DiscordStatusUpdater("Assets/Config/SILENT HILL 2.json");
             PresenceRuntime.Start(nameof(SH2), ProcessName, RPC);

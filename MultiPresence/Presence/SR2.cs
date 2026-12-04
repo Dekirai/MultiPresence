@@ -19,7 +19,7 @@ namespace MultiPresence.Presence
             MemoryReader.Reset();
             nextWarning = DateTime.MinValue;
             GetPID();
-            discord = new PresenceClient("1563497877014061078");
+            discord = new PresenceClient("legacy-of-kain-soul-reaver-2");
             InitializeDiscord();
             updater = new DiscordStatusUpdater("Assets/Config/Legacy of Kain Soul Reaver 2.json");
             PresenceRuntime.Start(nameof(SR2), ProcessName, RPC);

@@ -19,7 +19,7 @@ namespace MultiPresence.Presence
             MemoryReader.Reset();
             nextWarning = DateTime.MinValue;
             GetPID();
-            discord = new PresenceClient("1324797968682979481");
+            discord = new PresenceClient("hogwarts-legacy");
             InitializeDiscord();
             updater = new DiscordStatusUpdater("Assets/Config/Hogwarts Legacy.json");
             PresenceRuntime.Start(nameof(HL), ProcessName, RPC);

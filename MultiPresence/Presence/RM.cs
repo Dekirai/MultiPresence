@@ -11,7 +11,7 @@ namespace MultiPresence.Presence
         public static void DoAction()
         {
             GetPID();
-            discord = new PresenceClient("1472904074314645658");
+            discord = new PresenceClient("rayman");
             InitializeDiscord();
             updater = new DiscordStatusUpdater("Assets/config/Rayman.json");
             PresenceRuntime.Start(nameof(RM), "rayman30th", RPC);

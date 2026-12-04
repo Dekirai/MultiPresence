@@ -12,7 +12,7 @@ namespace MultiPresence.Presence
         public static void DoAction()
         {
             GetPID();
-            discord = new PresenceClient("1266485584822796331");
+            discord = new PresenceClient("marvels-spider-man-remastered");
             InitializeDiscord();
             updater = new DiscordStatusUpdater("Assets/config/Marvel's Spider-Man Remastered.json");
             PresenceRuntime.Start(nameof(MSMR), "Spider-Man", RPC);

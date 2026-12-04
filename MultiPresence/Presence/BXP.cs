@@ -19,7 +19,7 @@ namespace MultiPresence.Presence
             MemoryReader.Reset();
             nextWarning = DateTime.MinValue;
             GetPID();
-            discord = new PresenceClient("1571202130096951326");
+            discord = new PresenceClient("ball-x-pit");
             InitializeDiscord();
             updater = new DiscordStatusUpdater("Assets/Config/BALL x PIT.json");
             PresenceRuntime.Start(nameof(BXP), ProcessName, RPC);

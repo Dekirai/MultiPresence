@@ -18,7 +18,7 @@ namespace MultiPresence.Presence
             MemoryReader.Reset();
             nextWarning = DateTime.MinValue;
             GetPID();
-            discord = new PresenceClient("1394219480871342223");
+            discord = new PresenceClient("scott-pilgrim-vs-the-world");
             InitializeDiscord();
             updater = new DiscordStatusUpdater("Assets/Config/Scott Pilgrim vs The World.json");
             PresenceRuntime.Start(nameof(SPTG), "scott", RPC);

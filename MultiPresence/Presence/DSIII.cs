@@ -11,7 +11,7 @@ namespace MultiPresence.Presence
         public static void DoAction()
         {
             GetPID();
-            discord = new PresenceClient("1344011934206529618");
+            discord = new PresenceClient("dark-souls-iii");
             InitializeDiscord();
             updater = new DiscordStatusUpdater("Assets/config/Dark Souls III.json");
             PresenceRuntime.Start(nameof(DSIII), "DarkSoulsIII", RPC);

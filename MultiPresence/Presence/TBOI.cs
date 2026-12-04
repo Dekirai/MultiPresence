@@ -25,7 +25,7 @@ namespace MultiPresence.Presence
         {
             ResetAddresses();
             GetPID();
-            discord = new PresenceClient("1378819491902918758");
+            discord = new PresenceClient("the-binding-of-isaac-rebirth");
             InitializeDiscord();
             updater = new DiscordStatusUpdater("Assets/config/The Binding of Isaac Rebirth.json");
             PresenceRuntime.Start(nameof(TBOI), ProcessName, RPC);

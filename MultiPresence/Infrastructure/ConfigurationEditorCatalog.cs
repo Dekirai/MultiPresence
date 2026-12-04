@@ -323,6 +323,83 @@ internal static class ConfigurationEditorCatalog
                 case "maxhealth": return "6000";
             }
         }
+        if (game == "thiefthedarkprojectremastered")
+        {
+            switch (key)
+            {
+                case "campaign": return "The Dark Project";
+                case "mission": return "A Keeper's Training";
+                case "difficulty": return "Normal";
+            }
+        }
+        if (game == "raymanlegendsretold")
+        {
+            switch (key)
+            {
+                case "world": return "Old Teensie Kingdom";
+                case "level": return "Once Upon a Time";
+                case "lums": return "90";
+                case "teensies": return "1";
+                case "maxteensies": return "10";
+                case "teensiesdisplay": return " | Teensies: 1/10";
+            }
+        }
+        if (game == "hellokittyislandadventure")
+        {
+            switch (key)
+            {
+                case "region": return "Seaside Resort";
+                case "location": return "Resort Plaza";
+                case "players": return "2";
+                case "maxplayers": return "2";
+                case "playersdisplay": return " | 2/2 Players";
+            }
+        }
+        if (game == "digimonstorytimestranger")
+        {
+            switch (key)
+            {
+                case "nickname": return "Stella";
+                case "nicknamedisplay": return "Stella - ";
+                case "yen": return "10001";
+                case "level": return "1";
+                case "location": return "Forgotten Rails";
+                case "difficulty": return "Balanced";
+                case "bodytype": return "Type A";
+                case "playtime": return "0:39";
+            }
+        }
+        if (game == "scottpilgrimex")
+        {
+            switch (key)
+            {
+                case "mode": return "Adventure";
+                case "difficulty": return "Normal";
+                case "character": return "Scott Pilgrim";
+                case "charactershort": return "Scott";
+                case "location": return "Underground Lab";
+                case "locationdisplay": return " | Underground Lab";
+                case "quest": return "Quest 1";
+                case "questname": return "Metal Scott Underground";
+                case "questdisplay": return " | Quest 1: Metal Scott Underground";
+                case "stage": return "Stage 1";
+                case "stagename": return "Metal Scott Underground";
+                case "stagedisplay": return " | Stage 1: Metal Scott Underground";
+                case "money": return "$20.00";
+                case "moneydisplay": return " | $20.00";
+                case "level": return "16";
+                case "leveldisplay": return " | Lvl 16";
+                case "vitality": return "4";
+                case "willpower": return "4";
+                case "strength": return "4";
+                case "agility": return "4";
+                case "players": return "1";
+                case "maxplayers": return "4";
+                case "playersdisplay": return " | 2/4 Players";
+                case "score": return "0";
+                case "lives": return "3";
+            }
+        }
         if (game == "deadasdisco")
         {
             switch (key)

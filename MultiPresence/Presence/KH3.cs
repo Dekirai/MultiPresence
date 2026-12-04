@@ -36,7 +36,7 @@ namespace MultiPresence.Presence
         {
             ResetAddresses();
             GetPID();
-            discord = new PresenceClient("827190870724837406");
+            discord = new PresenceClient("kingdom-hearts-iii");
             InitializeDiscord();
             updater = new DiscordStatusUpdater("Assets/Config/Kingdom Hearts III.json");
             PresenceRuntime.Start(nameof(KH3), "KINGDOM HEARTS III", RPC);

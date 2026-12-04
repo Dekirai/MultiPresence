@@ -17,7 +17,7 @@ namespace MultiPresence.Presence
             MemoryReader.Reset();
             nextWarning = DateTime.MinValue;
             GetPID();
-            discord = new PresenceClient("1340678671123349546");
+            discord = new PresenceClient("labyrinthine");
             InitializeDiscord();
             updater = new DiscordStatusUpdater("Assets/Config/Labyrinthine.json");
             PresenceRuntime.Start(nameof(LR), GameName, RPC);

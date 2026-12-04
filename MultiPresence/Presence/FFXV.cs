@@ -12,7 +12,7 @@ namespace MultiPresence.Presence
         {
             await Task.Delay(20000);
             GetPID();
-            discord = new PresenceClient("1286960651738288160");
+            discord = new PresenceClient("final-fantasy-xv");
             InitializeDiscord();
             updater = new DiscordStatusUpdater("Assets/config/Final Fantasy XV.json");
             PresenceRuntime.Start(nameof(FFXV), "ffxv_s", RPC);

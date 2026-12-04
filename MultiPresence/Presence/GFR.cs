@@ -18,7 +18,7 @@ namespace MultiPresence.Presence
             MemoryReader.Reset();
             nextWarning = DateTime.MinValue;
             GetPID();
-            discord = new PresenceClient("1342886727953416313");
+            discord = new PresenceClient("gunfire-reborn");
             InitializeDiscord();
             updater = new DiscordStatusUpdater("Assets/Config/Gunfire Reborn.json");
             PresenceRuntime.Start(nameof(GFR), GameName, RPC);

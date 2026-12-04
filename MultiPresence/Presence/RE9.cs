@@ -34,7 +34,7 @@ namespace MultiPresence.Presence
         {
             ResetAddresses();
             GetPID();
-            discord = new PresenceClient("1479128647133560892");
+            discord = new PresenceClient("resident-evil-requiem");
             InitializeDiscord();
             updater = new DiscordStatusUpdater("Assets/Config/Resident Evil Requiem.json");
             PresenceRuntime.Start(nameof(RE9), "re9", RPC);

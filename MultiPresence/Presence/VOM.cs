@@ -19,7 +19,7 @@ namespace MultiPresence.Presence
             MemoryReader.Reset();
             nextWarning = DateTime.MinValue;
             GetPID();
-            discord = new PresenceClient("1279828464613982333");
+            discord = new PresenceClient("visions-of-mana");
             InitializeDiscord();
             updater = new DiscordStatusUpdater("Assets/Config/Visions of Mana.json");
             PresenceRuntime.Start(nameof(VOM), ProcessName, RPC);

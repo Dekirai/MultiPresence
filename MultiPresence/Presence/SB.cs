@@ -25,7 +25,7 @@ namespace MultiPresence.Presence
         {
             ResetAddresses();
             GetPID();
-            discord = new PresenceClient("1384106213213737002");
+            discord = new PresenceClient("stellar-blade");
             InitializeDiscord();
             updater = new DiscordStatusUpdater("Assets/Config/Stellar Blade.json");
             PresenceRuntime.Start(nameof(SB), "SB-Win64-Shipping", RPC);

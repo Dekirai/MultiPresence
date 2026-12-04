@@ -13,7 +13,7 @@ namespace MultiPresence.Presence
         public static void DoAction()
         {
             GetPID();
-            discord = new PresenceClient("1373346929479647252");
+            discord = new PresenceClient("project-diva-mega-mix");
             InitializeDiscord();
             updater = new DiscordStatusUpdater("Assets/config/Project Diva Mega Mix+.json");
             PresenceRuntime.Start(nameof(PDMM), "DivaMegaMix", RPC);

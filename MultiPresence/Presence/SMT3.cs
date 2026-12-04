@@ -11,7 +11,7 @@ namespace MultiPresence.Presence
         public static void DoAction()
         {
             GetPID();
-            discord = new PresenceClient("1459518206002855988");
+            discord = new PresenceClient("shin-megami-tensei-iii");
             InitializeDiscord();
             updater = new DiscordStatusUpdater("Assets/config/Shin Megami Tensei III.json");
             PresenceRuntime.Start(nameof(SMT3), "smt3hd", RPC);

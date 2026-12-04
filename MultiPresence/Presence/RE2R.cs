@@ -24,7 +24,7 @@ namespace MultiPresence.Presence
         {
             ResetAddresses();
             GetPID();
-            discord = new PresenceClient("1349630099510657079");
+            discord = new PresenceClient("resident-evil-2-remake");
             InitializeDiscord();
             updater = new DiscordStatusUpdater("Assets/config/Resident Evil 2 Remake.json");
             PresenceRuntime.Start(nameof(RE2R), "re2", RPC);

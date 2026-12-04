@@ -19,7 +19,7 @@ namespace MultiPresence.Presence
             MemoryReader.Reset();
             nextWarning = DateTime.MinValue;
             GetPID();
-            discord = new PresenceClient("1571590244606681168");
+            discord = new PresenceClient("resident-evil-revelations");
             InitializeDiscord();
             updater = new DiscordStatusUpdater("Assets/Config/Resident Evil Revelations.json");
             PresenceRuntime.Start(nameof(REV), ProcessName, RPC);

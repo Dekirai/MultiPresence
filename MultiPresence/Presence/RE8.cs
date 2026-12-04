@@ -18,7 +18,7 @@ namespace MultiPresence.Presence
         {
             ResetAddresses();
             GetPID();
-            discord = new PresenceClient("1402217219546677248");
+            discord = new PresenceClient("resident-evil-8");
             InitializeDiscord();
             updater = new DiscordStatusUpdater("Assets/config/Resident Evil 8.json");
             PresenceRuntime.Start(nameof(RE8), "re8", RPC);

@@ -25,7 +25,7 @@ namespace MultiPresence.Presence
         {
             ResetAddresses();
             GetPID();
-            discord = new PresenceClient("1563088056142008380");
+            discord = new PresenceClient("minecraft-dungeons-ii");
             InitializeDiscord();
             updater = new DiscordStatusUpdater("Assets/Config/Minecraft Dungeons II.json");
             PresenceRuntime.Start(nameof(MCD2), ProcessName, RPC);

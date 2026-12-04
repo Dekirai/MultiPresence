@@ -16,7 +16,7 @@ namespace MultiPresence.Presence
             MemoryReader.Reset();
             nextWarning = DateTime.MinValue;
             GetPID();
-            discord = new PresenceClient("1270065791957471242");
+            discord = new PresenceClient("final-fantasy-vii-remake");
             InitializeDiscord();
             updater = new DiscordStatusUpdater("Assets/Config/Final Fantasy VII Remake.json");
             PresenceRuntime.Start(nameof(FFVIIR), "ff7remake_", RPC);

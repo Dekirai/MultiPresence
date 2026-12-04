@@ -12,7 +12,7 @@ namespace MultiPresence.Presence
         public static void DoAction()
         {
             GetPID();
-            discord = new PresenceClient("1342148362471866460");
+            discord = new PresenceClient("kingdom-hearts-rechain-of-memories");
             InitializeDiscord();
             updater = new DiscordStatusUpdater("Assets/config/Kingdom Hearts ReChain of Memories.json");
             PresenceRuntime.Start(nameof(KHCOM), "KINGDOM HEARTS Re_Chain of Memories", RPC);

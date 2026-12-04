@@ -16,7 +16,7 @@ namespace MultiPresence.Presence
             MemoryReader.Reset();
             nextWarning = DateTime.MinValue;
             GetPID();
-            discord = new PresenceClient("1285884197084336161");
+            discord = new PresenceClient("final-fantasy-xvi");
             InitializeDiscord();
             updater = new DiscordStatusUpdater("Assets/Config/Final Fantasy XVI.json");
             PresenceRuntime.Start(nameof(FFXVI), "ffxvi", RPC);

@@ -16,7 +16,7 @@ namespace MultiPresence.Presence
             MemoryReader.Reset();
             nextWarning = DateTime.MinValue;
             GetPID();
-            discord = new PresenceClient("1271522314248523837");
+            discord = new PresenceClient("crisis-core-final-fantasy-vii-reunion");
             InitializeDiscord();
             updater = new DiscordStatusUpdater("Assets/Config/CRISIS CORE –FINAL FANTASY VII– REUNION.json");
             PresenceRuntime.Start(nameof(CCFFVII), "CCFF7R-Win64-Shipping", RPC);

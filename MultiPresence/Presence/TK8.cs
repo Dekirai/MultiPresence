@@ -19,7 +19,7 @@ namespace MultiPresence.Presence
             MemoryReader.Reset();
             nextWarning = DateTime.MinValue;
             GetPID();
-            discord = new PresenceClient("1569375240146915338");
+            discord = new PresenceClient("tekken-8");
             InitializeDiscord();
             updater = new DiscordStatusUpdater("Assets/Config/TEKKEN 8.json");
             PresenceRuntime.Start(nameof(TK8), ProcessName, RPC);

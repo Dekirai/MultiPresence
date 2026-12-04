@@ -18,7 +18,7 @@ namespace MultiPresence.Presence
             MemoryReader.Reset();
             nextWarning = DateTime.MinValue;
             GetPID();
-            discord = new PresenceClient("1566448655983050842");
+            discord = new PresenceClient("croc-2");
             InitializeDiscord();
             updater = new DiscordStatusUpdater("Assets/Config/Croc 2.json");
             PresenceRuntime.Start(nameof(CROC2), ProcessName, RPC);

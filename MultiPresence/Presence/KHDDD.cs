@@ -12,7 +12,7 @@ namespace MultiPresence.Presence
         public static void DoAction()
         {
             GetPID();
-            discord = new PresenceClient("906904369151213629");
+            discord = new PresenceClient("kingdom-hearts-dream-drop-distance");
             InitializeDiscord();
             updater = new DiscordStatusUpdater("Assets/config/Kingdom Hearts Dream Drop Distance.json");
             PresenceRuntime.Start(nameof(KHDDD), "KINGDOM HEARTS Dream Drop Distance", RPC);

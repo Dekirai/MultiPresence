@@ -22,7 +22,7 @@ namespace MultiPresence.Presence
         {
             ResetAddresses();
             GetPID();
-            discord = new PresenceClient("1283783524423438409");
+            discord = new PresenceClient("vampire-survivors");
             InitializeDiscord();
             updater = new DiscordStatusUpdater("Assets/config/Vampire Survivors.json");
             PresenceRuntime.Start(nameof(VS), ProcessName, RPC);

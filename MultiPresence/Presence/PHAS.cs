@@ -45,11 +45,12 @@ namespace MultiPresence.Presence
         private static int cachedProcessId, cachedModuleSize;
         private static ulong cachedModuleBase;
         private static DateTime nextScan;
+        private static (ulong Owner, string Name, ulong Type) fieldTypeCache = (0, "", 0);
         public static Task DoAction()
         {
             ResetAddresses();
             GetPID();
-            discord = new PresenceClient("1562392149192871977");
+            discord = new PresenceClient("phasmophobia");
             InitializeDiscord();
             updater = new DiscordStatusUpdater("Assets/Config/Phasmophobia.json");
             PresenceRuntime.Start(nameof(PHAS), GameName, RPC);
@@ -331,7 +332,7 @@ namespace MultiPresence.Presence
         {
             var controller = ReadManagedSingleton("SeasonalEventType", "SeasonalEventController");
             var stats = ReadManagedSingleton("LevelStatsType", "LevelStats");
-            var status = stats.Object == null ? null : ReadManagedObject(Pointer(stats.Object.Address + 0xD0), "നഩദലപണതശജ");
+            var status = stats.Object == null ? null : ReadFieldObject(stats.Object, "Authentication", 0xD0);
             var statusValue = status == null ? 0 : ReadInt(status.Address + 0x28);
             var cachedValue = controller.Object == null ? 0 : ReadInt(controller.Object.Address + 0x20);
             if (statusValue is < 0 or > 3 || cachedValue is < 0 or > 5)
@@ -358,6 +359,57 @@ namespace MultiPresence.Presence
             var klass = Pointer(address);
             RequireClassInfo(klass, expectedClass, "");
             return new ManagedObject(address, klass);
+        }
+
+        private static ManagedObject? ReadFieldObject(ManagedObject owner, string fieldName, ulong offset)
+        {
+            var address = Pointer(owner.Address + offset);
+            if (address == 0)
+            {
+                return null;
+            }
+
+            var klass = Pointer(address);
+            if (fieldTypeCache.Owner != owner.Class || fieldTypeCache.Name != fieldName)
+            {
+                fieldTypeCache = (owner.Class, fieldName, FindFieldType(owner.Class, fieldName, offset));
+            }
+
+            if (klass == 0 || Pointer(klass + 0x20) != fieldTypeCache.Type)
+            {
+                throw new InvalidDataException("Phasmophobia: unexpected managed class.");
+            }
+
+            return new ManagedObject(address, klass);
+        }
+
+        private static ulong FindFieldType(ulong owner, string fieldName, ulong offset)
+        {
+            var fields = Pointer(owner + 0x80);
+            for (ulong index = 0; fields != 0 && index < 512; index++)
+            {
+                var field = fields + index * 0x20;
+                if (Pointer(field + 0x10) != owner)
+                {
+                    break;
+                }
+
+                if (ReadCString(Pointer(field)) != fieldName)
+                {
+                    continue;
+                }
+
+                var type = Pointer(field + 0x08);
+                var data = type == 0 ? 0 : Pointer(type);
+                if ((ulong)ReadInt(field + 0x18) != offset || data == 0)
+                {
+                    throw new InvalidDataException("Phasmophobia: unexpected managed field layout.");
+                }
+
+                return data;
+            }
+
+            throw new InvalidDataException("Phasmophobia: missing managed field.");
         }
 
         private static Singleton ReadSingleton(string key, string expectedClass)
@@ -484,6 +536,7 @@ namespace MultiPresence.Presence
             cachedModuleBase = 0;
             addresses = new();
             nextScan = DateTime.MinValue;
+            fieldTypeCache = (0, "", 0);
         }
 
         private static void ResolveAddresses()

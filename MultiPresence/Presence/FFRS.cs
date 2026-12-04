@@ -19,7 +19,7 @@ namespace MultiPresence.Presence
             MemoryReader.Reset();
             nextWarning = DateTime.MinValue;
             GetPID();
-            discord = new PresenceClient("1572684677343609012");
+            discord = new PresenceClient("final-fantasy-resonance");
             InitializeDiscord();
             updater = new DiscordStatusUpdater("Assets/Config/FINAL FANTASY RESONANCE.json");
             PresenceRuntime.Start(nameof(FFRS), ProcessName, RPC);

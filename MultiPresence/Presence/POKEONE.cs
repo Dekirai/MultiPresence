@@ -17,7 +17,7 @@ namespace MultiPresence.Presence
             MemoryReader.Reset();
             nextWarning = DateTime.MinValue;
             GetPID();
-            discord = new PresenceClient("1556140941792903248");
+            discord = new PresenceClient("pokeone");
             InitializeDiscord();
             updater = new DiscordStatusUpdater("Assets/Config/PokeOne.json");
             PresenceRuntime.Start(nameof(POKEONE), "PokeOne", RPC);

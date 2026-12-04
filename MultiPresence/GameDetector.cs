@@ -19,6 +19,7 @@ public static class GameDetector
         ("DarkSoulsII", "Dark Souls II"),
         ("DarkSoulsIII", "Dark Souls III"),
         ("PagodaSteam-Win64-Shipping", "Dead as Disco"),
+        ("Digimon Story Time Stranger", "Digimon Story Time Stranger"),
         ("ddv", "Disney Dreamlight Valley"),
         ("DMC-DevilMayCry", "DmC Devil May Cry"),
         ("dmc1", "Devil May Cry"),
@@ -36,6 +37,7 @@ public static class GameDetector
         ("CodeVein-Win64-Shipping", "CODE VEIN"),
         ("granblue_fantasy_relink", "Granblue Fantasy: Relink"),
         ("Gunfire Reborn", "Gunfire Reborn"),
+        ("Hello Kitty", "Hello Kitty Island Adventure"),
         ("HogwartsLegacy", "Hogwarts Legacy"),
         ("KINGDOM HEARTS 0.2 Birth by Sleep", "Kingdom Hearts 0.2 Birth by Sleep"),
         ("KINGDOM HEARTS FINAL MIX", "Kingdom Hearts Final Mix"),
@@ -56,6 +58,7 @@ public static class GameDetector
         ("Phasmophobia", "Phasmophobia"),
         ("PokeOne", "PokeOne"),
         ("rayman30th", "Rayman"),
+        ("RaymanLegendsRetold_steam", "Rayman Legends Retold"),
         ("bhd", "Resident Evil"),
         ("re0hd", "Resident Evil 0"),
         ("re2", "Resident Evil 2"),
@@ -80,6 +83,7 @@ public static class GameDetector
         ("SB-Win64-Shipping", "Stellar Blade"),
         ("Polaris-Win64-Shipping", "TEKKEN 8"),
         ("isaac-ng", "The Binding of Isaac: Rebirth"),
+        ("Thief1Remastered", "Thief: The Dark Project Remastered"),
         ("TY", "TY the Tasmanian Tiger"),
         ("Vampire Crawlers", "Vampire Crawlers"),
         ("VampireSurvivors", "Vampire Survivors"),
@@ -223,7 +227,9 @@ public static class GameDetector
             ? "Mega Man 11"
             : title.Contains("Persona 5 Strikers", StringComparison.OrdinalIgnoreCase)
                 ? "Persona 5 Strikers"
-                : null;
+                : title.Contains("ScottPilgrimEX", StringComparison.OrdinalIgnoreCase)
+                    ? "Scott Pilgrim EX"
+                    : null;
     }
 
     private static string? WithMemory(Process process, Func<string?> detection)

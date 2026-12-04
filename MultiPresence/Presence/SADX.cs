@@ -12,7 +12,7 @@ namespace MultiPresence.Presence
         public static void DoAction()
         {
             GetPID();
-            discord = new PresenceClient("1345421793787117653");
+            discord = new PresenceClient("sonic-adventure-dx");
             InitializeDiscord();
             updater = new DiscordStatusUpdater("Assets/config/Sonic Adventure DX.json");
             PresenceRuntime.Start(nameof(SADX), "Sonic Adventure DX", RPC);

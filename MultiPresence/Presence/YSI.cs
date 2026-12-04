@@ -13,7 +13,7 @@ namespace MultiPresence.Presence
         public static void DoAction()
         {
             GetPID();
-            discord = new PresenceClient("1435551695315927111");
+            discord = new PresenceClient("ys-i-chronicles");
             InitializeDiscord();
             updater = new DiscordStatusUpdater("Assets/config/Ys I Chronicles.json");
             PresenceRuntime.Start(nameof(YSI), "ys1plus", RPC);

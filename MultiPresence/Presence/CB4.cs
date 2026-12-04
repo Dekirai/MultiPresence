@@ -32,7 +32,7 @@ namespace MultiPresence.Presence
         {
             ResetAddresses();
             GetPID();
-            discord = new PresenceClient("1395058700892377190");
+            discord = new PresenceClient("crash-bandicoot-4");
             InitializeDiscord();
             updater = new DiscordStatusUpdater("Assets/Config/Crash Bandicoot 4.json");
             PresenceRuntime.Start(nameof(CB4), ProcessName, RPC);

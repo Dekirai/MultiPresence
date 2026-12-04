@@ -19,7 +19,7 @@ namespace MultiPresence.Presence
             MemoryReader.Reset();
             nextWarning = DateTime.MinValue;
             GetPID();
-            discord = new PresenceClient("1563798798738923562");
+            discord = new PresenceClient("disney-dreamlight-valley");
             InitializeDiscord();
             updater = new DiscordStatusUpdater("Assets/Config/Disney Dreamlight Valley.json");
             PresenceRuntime.Start(nameof(DDV), ProcessName, RPC);

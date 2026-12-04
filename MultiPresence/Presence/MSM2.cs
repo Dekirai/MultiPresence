@@ -19,7 +19,7 @@ namespace MultiPresence.Presence
             MemoryReader.Reset();
             nextWarning = DateTime.MinValue;
             GetPID();
-            discord = new PresenceClient("1566075815274217522");
+            discord = new PresenceClient("marvels-spider-man-2");
             InitializeDiscord();
             updater = new DiscordStatusUpdater("Assets/Config/Marvel's Spider-Man 2.json");
             PresenceRuntime.Start(nameof(MSM2), ProcessName, RPC);

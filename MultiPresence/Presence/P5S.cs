@@ -11,7 +11,7 @@ namespace MultiPresence.Presence
         public static void DoAction()
         {
             GetPID();
-            discord = new PresenceClient("1389246400126255136");
+            discord = new PresenceClient("persona-5-strikers");
             InitializeDiscord();
             updater = new DiscordStatusUpdater("Assets/config/Persona 5 Strikers.json");
             PresenceRuntime.Start(nameof(P5S), "game", RPC);

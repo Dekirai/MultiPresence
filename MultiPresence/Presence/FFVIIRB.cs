@@ -52,7 +52,7 @@ namespace MultiPresence.Presence
         {
             ResetAddresses();
             GetPID();
-            discord = new PresenceClient("1332349500572045312");
+            discord = new PresenceClient("final-fantasy-vii-rebirth");
             InitializeDiscord();
             updater = new DiscordStatusUpdater("Assets/config/Final Fantasy VII Rebirth.json");
             PresenceRuntime.Start(nameof(FFVIIRB), "ff7rebirth_", RPC);

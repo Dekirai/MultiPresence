@@ -47,7 +47,7 @@ namespace MultiPresence.Presence
         {
             ResetAddresses();
             GetPID();
-            discord = new PresenceClient("1467486061952372879");
+            discord = new PresenceClient("resident-evil-3-remake");
             InitializeDiscord();
             updater = new DiscordStatusUpdater("Assets/config/Resident Evil 3 Remake.json");
             PresenceRuntime.Start(nameof(RE3R), "re3", RPC);

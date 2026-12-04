@@ -30,7 +30,7 @@ namespace MultiPresence.Presence
             MemoryReader.Reset();
             nextWarning = DateTime.MinValue;
             GetPID();
-            discord = new PresenceClient(shadow ? "1564332536660889841" : "1430902391665987605");
+            discord = new PresenceClient(shadow ? "shadow-generations" : "sonic-generations");
             InitializeDiscord();
             updater = new DiscordStatusUpdater(shadow
                 ? "Assets/Config/Shadow Generations.json"

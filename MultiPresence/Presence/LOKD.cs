@@ -19,7 +19,7 @@ namespace MultiPresence.Presence
             MemoryReader.Reset();
             nextWarning = DateTime.MinValue;
             GetPID();
-            discord = new PresenceClient("1569355364712054825");
+            discord = new PresenceClient("legacy-of-kain-defiance-remastered");
             InitializeDiscord();
             updater = new DiscordStatusUpdater("Assets/Config/Legacy of Kain Defiance Remastered.json");
             PresenceRuntime.Start(nameof(LOKD), ProcessName, RPC);

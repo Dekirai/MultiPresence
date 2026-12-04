@@ -12,7 +12,7 @@ namespace MultiPresence.Presence
         public static void DoAction()
         {
             GetPID();
-            discord = new PresenceClient("1434621259463004341");
+            discord = new PresenceClient("mega-man-battle-network-4");
             InitializeDiscord();
             updater = new DiscordStatusUpdater("Assets/config/Mega Man Battle Network 4.json");
             PresenceRuntime.Start(nameof(MMBN4), "MMBN_LC2", RPC);
