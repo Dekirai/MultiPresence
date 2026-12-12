@@ -1,0 +1,30 @@
+{
+    "Games": {
+        "PRAGMATA": {
+            "Default": {
+                "Details": "In Main Menu",
+                "State": "",
+                "LargeAsset": "logo",
+                "SmallAsset": "",
+                "LargeAssetText": "PRAGMATA",
+                "SmallAssetText": "",
+                "Button1Text": "",
+                "Button1URL": "",
+                "Button2Text": "",
+                "Button2URL": ""
+            },
+            "Ingame": {
+                "Details": "{sector}{areadisplay}",
+                "State": "{objective}{subobjectivedisplay}",
+                "LargeAsset": "logo",
+                "SmallAsset": "",
+                "LargeAssetText": "{difficulty}{healthdisplay}",
+                "SmallAssetText": "",
+                "Button1Text": "",
+                "Button1URL": "",
+                "Button2Text": "",
+                "Button2URL": ""
+            }
+        }
+    }
+}

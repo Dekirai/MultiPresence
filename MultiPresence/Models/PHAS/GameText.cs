@@ -7,34 +7,33 @@ namespace MultiPresence.Models.PHAS
         private static readonly Dictionary<(int LevelType, bool Restricted), string> Maps = new Dictionary<(int LevelType, bool Restricted), string>
 
         {
-            [(5, false)] = "10 Ridgeview Court",
-            [(10, false)] = "13 Willow Street",
-            [(4, false)] = "42 Edgefield Road",
-            [(2, false)] = "6 Tanglewood Drive",
-            [(7, false)] = "Bleasdale Farmhouse",
-            [(6, true)] = "Brownstone High School Restricted",
-            [(6, false)] = "Brownstone High School",
-            [(12, false)] = "Camp Woodwind",
-            [(8, false)] = "Grafton Farmhouse",
-            [(11, false)] = "Maple Lodge Campsite",
-            [(14, false)] = "Nell's Diner",
-            [(13, true)] = "Point Hope Restricted",
-            [(13, false)] = "Point Hope",
-            [(9, true)] = "Prison Restricted",
-            [(9, false)] = "Prison",
-            [(0, false)] = "Random",
-            [(3, true)] = "Sunny Meadows Restricted",
-            [(3, false)] = "Sunny Meadows",
-            [(15, false)] = "Test_Map",
-            [(1, false)] = "Training",
+            [(4, false)] = "10 Ridgeview Court",
+            [(9, false)] = "13 Willow Street",
+            [(3, false)] = "42 Edgefield Road",
+            [(1, false)] = "6 Tanglewood Drive",
+            [(6, false)] = "Bleasdale Farmhouse",
+            [(5, true)] = "Brownstone High School Restricted",
+            [(5, false)] = "Brownstone High School",
+            [(11, false)] = "Camp Woodwind",
+            [(7, false)] = "Grafton Farmhouse",
+            [(10, false)] = "Maple Lodge Campsite",
+            [(13, false)] = "Nell's Diner",
+            [(12, true)] = "Point Hope Restricted",
+            [(12, false)] = "Point Hope",
+            [(8, true)] = "Prison Restricted",
+            [(8, false)] = "Prison",
+            [(2, true)] = "Sunny Meadows Restricted",
+            [(2, false)] = "Sunny Meadows",
+            [(14, false)] = "Test_Map",
+            [(0, false)] = "Training",
         };
         private static readonly Dictionary<(int LevelType, bool Restricted, int SeasonalEvent), string> EventMaps = new Dictionary<(int LevelType, bool Restricted, int SeasonalEvent), string>
 
         {
-            [(7, false, 5)] = "Elderwood Palace Lodge",
-            [(12, false, 5)] = "Coffee World",
-            [(8, false, 5)] = "Cauldron Lake",
-            [(14, false, 5)] = "Oh Deer Diner",
+            [(6, false, 5)] = "Elderwood Palace Lodge",
+            [(11, false, 5)] = "Coffee World",
+            [(7, false, 5)] = "Cauldron Lake",
+            [(13, false, 5)] = "Oh Deer Diner",
         };
         private static readonly Dictionary<int, string> Difficulties = new Dictionary<int, string>
         {

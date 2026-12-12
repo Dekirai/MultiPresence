@@ -4,15 +4,13 @@ namespace MultiPresence.Models.RLR
 {
     internal static partial class MemoryReader
     {
-        private const int StateCount = 21;
-        private const int MainMenuState = 12;
-        private const int PauseMenuState = 16;
         private const string HubId = "worldmap";
-        private static readonly int[] LoadingStates = [1, 13, 19, 20];
+        private static readonly Dictionary<int, string> stateNames = new();
 
         public static void Reset()
         {
             addresses = null;
+            stateNames.Clear();
             processId = 0;
             nextScan = DateTime.MinValue;
         }
@@ -24,8 +22,8 @@ namespace MultiPresence.Models.RLR
             var flow = ReadFlow(a);
             if (flow == null) return loading;
             var (current, stack) = flow.Value;
-            if (stack.Contains(MainMenuState)) return new GameSnapshot();
-            if (LoadingStates.Contains(current)) return loading;
+            if (stack.Contains("MainMenu")) return new GameSnapshot();
+            if (current is "Loading" or "PostLoading" or "LoadingSequence" or "LoadingRequested") return loading;
 
             ulong session = Pointer(a.Session);
             if (session == 0 || Pointer(session) != a.SessionVtable || Hypervisor.Read<byte>(session + a.ActiveOffset, true) != 1) return loading;
@@ -44,7 +42,7 @@ namespace MultiPresence.Models.RLR
             {
                 snapshot = new GameSnapshot
                 {
-                    State = stack.Contains(PauseMenuState) ? "Paused" : "Ingame",
+                    State = stack.Contains("PauseMenu") ? "Paused" : "Ingame",
                     World = known ? level.World : "",
                     Level = known ? level.Level : "",
                     Lums = ReadLums(a)
@@ -56,7 +54,7 @@ namespace MultiPresence.Models.RLR
             return snapshot;
         }
 
-        private static (int Current, int[] Stack)? ReadFlow(Addresses a)
+        private static (string Current, string[] Stack)? ReadFlow(Addresses a)
         {
             ulong root = Pointer(a.Registry);
             ulong registry = root == 0 ? 0 : Pointer(root + a.RegistryOffset);
@@ -70,20 +68,44 @@ namespace MultiPresence.Models.RLR
             for (uint i = 0; i < count && state == 0; i++)
                 if (Hypervisor.Read<uint>(entries + i * 24, true) == type) state = Pointer(entries + i * 24 + a.EntryValueOffset);
             if (state == 0) return null;
-            if (Pointer(state + a.CurrentPairOffset) != a.StateEnum || Hypervisor.Read<ulong>(a.StateEnum + 0x18, true) != StateCount) throw Invalid("gameplay state");
+            if (Pointer(state + a.CurrentPairOffset) != a.StateEnum) throw Invalid("gameplay state");
+            ulong stateCount = Pointer(a.StateEnum + 0x18);
+            ulong stateTree = Pointer(a.StateEnum);
+            if (stateTree == 0 || stateCount == 0) return null;
+            if (stateCount > 256) throw Invalid("gameplay state count");
             int current = Hypervisor.Read<int>(state + a.CurrentOffset, true);
             ulong array = Pointer(state + a.StackArrayOffset);
             uint size = Hypervisor.Read<uint>(state + a.StackCountOffset, true);
             uint limit = Hypervisor.Read<uint>(state + a.StackCountOffset + 4, true);
             if (array == 0 || size == 0 || size > limit || limit > 64) return null;
-            var stack = new int[size];
+            var stack = new string[size];
             for (uint i = 0; i < size; i++)
             {
                 if (Pointer(array + i * 16) != a.StateEnum) throw Invalid("gameplay state stack");
-                stack[i] = Hypervisor.Read<int>(array + i * 16 + 8, true);
+                stack[i] = StateName(stateTree, (int)stateCount, Hypervisor.Read<int>(array + i * 16 + 8, true));
             }
-            if (current is < 0 or >= StateCount || stack.Any(value => value is < 0 or >= StateCount)) throw Invalid("gameplay state value");
-            return (current, stack);
+            return (StateName(stateTree, (int)stateCount, current), stack);
+        }
+
+        private static string StateName(ulong node, int count, int id)
+        {
+            if (id < 0 || id >= count) throw Invalid("gameplay state value");
+            if (stateNames.TryGetValue(id, out var cached)) return cached;
+
+            // The game's enum descriptor indexes its names in a binary tree ordered by numeric ID.
+            for (int visited = 0; node != 0 && visited < count; visited++)
+            {
+                int key = Hypervisor.Read<int>(node + 0x1C, true);
+                if (key == id)
+                {
+                    string name = Hypervisor.ReadString(node + 0x20, 64, true);
+                    if (name.Length is 0 or >= 64) throw Invalid("gameplay state name");
+                    stateNames.Add(id, name);
+                    return name;
+                }
+                node = Pointer(id < key ? node : node + 0x10);
+            }
+            throw Invalid("gameplay state tree");
         }
 
         private static int? ReadLums(Addresses a)

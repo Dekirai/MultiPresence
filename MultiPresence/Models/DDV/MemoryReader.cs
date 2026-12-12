@@ -6,6 +6,7 @@ namespace MultiPresence.Models.DDV
     internal static class MemoryReader
     {
         private static readonly Dictionary<string, ulong> addresses = new Dictionary<string, ulong>();
+        private static readonly Dictionary<(ulong Class, string Name), ulong> fields = new Dictionary<(ulong Class, string Name), ulong>();
         private static int processId, moduleSize;
         private static ulong moduleBase;
         private static DateTime nextScan;
@@ -13,6 +14,7 @@ namespace MultiPresence.Models.DDV
         public static void Reset()
         {
             addresses.Clear();
+            fields.Clear();
             processId = moduleSize = 0;
             moduleBase = 0;
             nextScan = DateTime.MinValue;
@@ -40,8 +42,8 @@ namespace MultiPresence.Models.DDV
                 return new GameSnapshot() { State = "Loading" };
             }
 
-            var avatar = m.Pointer(root + 0x30);
-            var stack = m.Pointer(root + 0x58);
+            var avatar = m.Pointer(m.Field(root, "_avatar"));
+            var stack = m.Pointer(m.Field(root, "_sceneStack"));
             if (avatar == 0 || stack == 0 || m.Pointer(avatar + 0x10) == 0 || m.Pointer(stack + 0x10) == 0)
             {
                 return new GameSnapshot() { State = "Loading" };
@@ -49,7 +51,7 @@ namespace MultiPresence.Models.DDV
 
             m.Object(avatar, "PlayerAvatar", "Mdl.Avatar");
             m.Object(stack, "SceneStack", "Mdl.Systems");
-            var scenes = m.RequiredPointer(stack + 0x48);
+            var scenes = m.RequiredPointer(m.Field(stack, "_sceneStack"));
             var count = m.ListCount(scenes, 32);
             if (count == 0)
             {
@@ -63,33 +65,33 @@ namespace MultiPresence.Models.DDV
             }
 
             m.Object(scene, "SceneItemData", "Definitions.Items");
-            var location = GameText.GetScene(m.Int(scene + 0x18));
-            if (m.Int(scene + 0x40) == 1 && m.Bool(avatar + 0x2A0))
+            var location = GameText.GetScene(m.Int(m.Field(scene, "iD_")));
+            if (m.Int(m.Field(scene, "sceneType_")) == 1 && m.Bool(m.Field(avatar, "currentVillageAreaType")))
             {
-                var area = GameText.GetVillageArea(m.Int(avatar + 0x2A4));
+                var area = GameText.GetVillageArea(m.Int(m.Field(avatar, "currentVillageAreaType") + 4));
                 if (area.Length > 0)
                 {
                     location = area;
                 }
             }
 
-            var client = m.Pointer(root + 0x20);
-            var meta = client == 0 ? 0 : m.Pointer(m.Object(client, "Client", "Mdl.Online") + 0x28);
-            if (meta == 0 || !m.Bool(m.Object(meta, "Client", "Meta.Online") + 0xD0))
+            var client = m.Pointer(m.Field(root, "_client"));
+            var meta = client == 0 ? 0 : m.Pointer(m.Field(m.Object(client, "Client", "Mdl.Online"), "<MetaClient>k__BackingField"));
+            if (meta == 0 || !m.Bool(m.Field(m.Object(meta, "Client", "Meta.Online"), "<IsProfileAndSimulatorInitialized>k__BackingField")))
             {
                 return new GameSnapshot() { State = "Loading" };
             }
 
-            var profile = m.Object(m.RequiredPointer(meta + 0xB8), "Profile", "Meta");
-            var player = m.Object(m.RequiredPointer(profile + 0x28), "ProfilePlayer", "Meta");
-            var level = m.Int(player + 0x20);
-            var energy = m.Int(player + 0x68);
+            var profile = m.Object(m.RequiredPointer(m.Field(meta, "profile")), "Profile", "Meta");
+            var player = m.Object(m.RequiredPointer(m.Field(profile, "player_")), "ProfilePlayer", "Meta");
+            var level = m.Int(m.Field(player, "level_"));
+            var energy = m.Int(m.Field(player, "mana_"));
             if (level is < 1 or > 10000 || energy is < 0 or > 1000000)
             {
                 throw Invalid("player values");
             }
 
-            var currencies = ReadCurrencies(m, m.RequiredPointer(player + 0x48));
+            var currencies = ReadCurrencies(m, m.RequiredPointer(m.Field(player, "currencyAmounts_")));
             var mission = ReadMission(m, profile);
             return new GameSnapshot()
             {
@@ -97,7 +99,7 @@ namespace MultiPresence.Models.DDV
                 Location = location,
                 Quest = GameText.GetQuest(mission),
                 Objective = ReadObjectives(m, mission),
-                PlayerName = m.String(m.Pointer(player + 0x18)),
+                PlayerName = m.String(m.Pointer(m.Field(player, "name_"))),
                 Money = currencies.GetValueOrDefault(80000000),
                 Dreamlight = currencies.GetValueOrDefault(80300000),
                 Level = level,
@@ -154,41 +156,41 @@ namespace MultiPresence.Models.DDV
 
         private static int ReadMission(FrameRead m, ulong profile)
         {
-            var activities = Repeated(m, m.RequiredPointer(profile + 0x88), 128);
+            var activities = Repeated(m, m.RequiredPointer(m.Field(profile, "trackedActivities_")), 128);
             if (activities.Length == 0)
             {
                 return 0;
             }
 
-            var selected = m.Int(profile + 0x90);
+            var selected = m.Int(m.Field(profile, "currentTrackedActivity_"));
             var activity = m.Object(activities[selected >= 0 && selected < activities.Length ? selected : 0], "TrackedActivity", "Meta");
-            if (m.Int(activity + 0x20) != 1)
+            if (m.Int(m.Field(activity, "activityCase_")) != 1)
             {
                 return 0;
             }
 
-            var mission = m.Pointer(activity + 0x18);
-            return mission == 0 ? 0 : m.Int(m.Object(mission, "TrackedMission", "Meta") + 0x18);
+            var mission = m.Pointer(m.Field(activity, "activity_"));
+            return mission == 0 ? 0 : m.Int(m.Field(m.Object(mission, "TrackedMission", "Meta"), "missionId_"));
         }
 
         private static int? ReadMaximumEnergy(FrameRead m, ulong player, int level)
         {
-            var info = m.Pointer(player + 0x290);
+            var info = m.Pointer(m.Field(player, "cachedPlayerInfo"));
             if (info == 0)
             {
                 return null;
             }
 
             m.Object(info, "PlayerInfo", "Definitions.Player");
-            foreach (var value in Repeated(m, m.RequiredPointer(info + 0x18), 256))
+            foreach (var value in Repeated(m, m.RequiredPointer(m.Field(info, "playerLevels_")), 256))
             {
                 m.Object(value, "PlayerLevel", "Definitions.Player");
-                if (m.Int(value + 0x18) != level)
+                if (m.Int(m.Field(value, "level_")) != level)
                 {
                     continue;
                 }
 
-                var maximum = m.Int(value + 0x48);
+                var maximum = m.Int(m.Field(value, "maximumManaAmount_"));
                 if (maximum is < 1 or > 1000000)
                 {
                     throw Invalid("maximum energy");
@@ -208,60 +210,60 @@ namespace MultiPresence.Models.DDV
             }
 
             var ui = Singleton(m, "BaseUiRoot", "BaseUiRoot", "Mdl.Ui", 0, "UiRoot", "Mdl.Ui");
-            var menuStack = ui == 0 ? 0 : m.Pointer(ui + 0x2F0);
+            var menuStack = ui == 0 ? 0 : m.Pointer(m.Field(ui, "_menuStack"));
             if (menuStack == 0)
             {
                 return "";
             }
 
             var result = new List<string>();
-            foreach (var menu in m.List(m.Pointer(menuStack + 0x48), 32))
+            foreach (var menu in m.List(m.Pointer(m.Field(m.Object(menuStack, "MenuStack", "Mdl.Ui"), "_stack")), 32))
             {
                 if (menu == 0 || !m.IsClass(menu, "HudMenu", "Mdl.Ui") || m.Pointer(menu + 0x10) == 0)
                 {
                     continue;
                 }
 
-                var tracker = m.Pointer(menu + 0x138);
+                var tracker = m.Pointer(m.Field(menu, "_questTracker"));
                 if (tracker == 0 || m.Pointer(tracker + 0x10) == 0)
                 {
                     continue;
                 }
 
                 m.Object(tracker, "HudQuestTracker", "Mdl.Ui");
-                var slot = m.Pointer(tracker + 0x28);
-                if (slot == 0 || m.Int(m.Object(slot, "MissionSlot", "Meta.Missions") + 0x1C) != mission)
+                var slot = m.Pointer(m.Field(tracker, "_missionSlot"));
+                if (slot == 0 || m.Int(m.Field(m.Object(slot, "MissionSlot", "Meta.Missions"), "missionId_")) != mission)
                 {
                     continue;
                 }
 
-                foreach (var description in m.List(m.Pointer(tracker + 0x30), 64))
+                foreach (var description in m.List(m.Pointer(m.Field(tracker, "_currentAllObjectives")), 64))
                 {
                     m.Object(description, "DescriptionInfo", "Meta.Missions");
-                    var objective = m.Pointer(description + 0x20);
-                    if (objective == 0 || !m.Bool(description + 0x19))
+                    var objective = m.Pointer(m.Field(description, "<Objective>k__BackingField"));
+                    if (objective == 0 || !m.Bool(m.Field(description, "<HasObjective>k__BackingField")))
                     {
                         continue;
                     }
 
                     m.Object(objective, "MissionObjective", "Meta.Missions");
-                    var data = m.Pointer(objective + 0x80);
+                    var data = m.Pointer(m.Field(objective, "<Data>k__BackingField"));
                     if (data == 0)
                     {
                         continue;
                     }
 
                     m.Object(data, "MissionObjectiveData", "Definitions.Items");
-                    var text = GameText.GetObjective(m.String(m.Pointer(data + 0x18)));
+                    var text = GameText.GetObjective(m.String(m.Pointer(m.Field(data, "stepDescription_"))));
                     if (text.Length == 0)
                     {
                         continue;
                     }
 
-                    if (m.Bool(description + 0x28) && m.Bool(description + 0x30))
+                    if (m.Bool(m.Field(description, "<CurrentAmount>k__BackingField")) && m.Bool(m.Field(description, "<TargetAmount>k__BackingField")))
                     {
-                        var current = BitConverter.ToSingle(m.Bytes(description + 0x2C, 4));
-                        var total = BitConverter.ToSingle(m.Bytes(description + 0x34, 4));
+                        var current = BitConverter.ToSingle(m.Bytes(m.Field(description, "<CurrentAmount>k__BackingField") + 4, 4));
+                        var total = BitConverter.ToSingle(m.Bytes(m.Field(description, "<TargetAmount>k__BackingField") + 4, 4));
                         if (!float.IsFinite(current) || !float.IsFinite(total) || current < 0 || total < 0 || current > 100000000 || total > 100000000)
                         {
                             throw Invalid("objective progress");
@@ -269,7 +271,7 @@ namespace MultiPresence.Models.DDV
 
                         text += FormattableString.Invariant($" ({current:0.#}/{total:0.#})");
                     }
-                    else if (m.Bool(description + 0x18))
+                    else if (m.Bool(m.Field(description, "<Completed>k__BackingField")))
                     {
                         text += " (Completed)";
                     }
@@ -561,6 +563,49 @@ namespace MultiPresence.Models.DDV
                 var count = ListCount(address, maximum);
                 var items = Array(RequiredPointer(address + 0x10), maximum * 2);
                 return items[..count];
+            }
+
+            public ulong Field(ulong instance, string name)
+            {
+                var klass = RequiredPointer(instance);
+                if (!fields.TryGetValue((klass, name), out var offset))
+                {
+                    fields[(klass, name)] = offset = FieldOffset(klass, name);
+                }
+
+                return instance + offset;
+            }
+
+            private ulong FieldOffset(ulong klass, string name)
+            {
+                var type = klass;
+                for (var depth = 0; type != 0 && depth < 16; depth++, type = Pointer(type + 0x58))
+                {
+                    var list = Pointer(type + 0x80);
+                    for (var index = 0UL; list != 0 && index < 1024; index++)
+                    {
+                        var field = list + index * 0x20;
+                        if (Pointer(field + 0x10) != type)
+                        {
+                            break;
+                        }
+
+                        if (NativeString(RequiredPointer(field)) != name)
+                        {
+                            continue;
+                        }
+
+                        var offset = Int(field + 0x18);
+                        if (offset is < 0x10 or > 0x10000)
+                        {
+                            throw Invalid("field offset " + name);
+                        }
+
+                        return (ulong)offset;
+                    }
+                }
+
+                throw Invalid("field " + name);
             }
 
             public ulong Object(ulong address, string name, string ns)

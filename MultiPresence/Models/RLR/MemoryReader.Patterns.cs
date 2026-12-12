@@ -16,7 +16,7 @@ namespace MultiPresence.Models.RLR
             "48 8B 49 30 48 8D 41 E8 48 85 C9 48 0F 44 C1 C3",
             "39 56 10 7F ?? 83 FA 07 0F 8C ?? ?? ?? ?? 83 C2 F9 48 8B 46 08 89 D1 4C 8D 34 49 42 0F B6 4C B0 0A 80 F1 01 42 88 4C B0 08",
             "C7 40 24 01 00 00 00 66 C7 40 29 00 00 48 8D 0D ?? ?? ?? ?? 48 89 08 48 8D 0D ?? ?? ?? ?? 48 89 48 18",
-            "48 8D 05 ?? ?? ?? ?? 48 89 01 48 8D B9 48 07 00 00 C7 81 50 07 00 00 00 00 00 00",
+            "48 8D 05 ?? ?? ?? ?? 48 89 01 48 8D B9 ?? 07 00 00 C7 81 ?? 07 00 00 00 00 00 00",
             "48 8B 05 ?? ?? ?? ?? 48 8B 80 A8 00 00 00 C3",
             "E8 ?? ?? ?? ?? 48 89 C1 44 8B 05 ?? ?? ?? ?? 48 BA 19 7C 4A 7F B9 79 37 9E 49 0F AF D0 48 89 D0 48 C1 E8 20 31 D0 44 8B 49 0C 46 8D 14 4D FF FF FF FF 31 D2 41 F7 F2 48 8B 01 4B 8D 0C 49 48 8D 0C C8 4E 8D 0C 89 41 8B 14 91 4C 8D 0C 52 46 3B 04 C8 74 ?? ?? ?? ?? ?? ?? ?? ?? ?? 8B 14 91 4C 8D 0C 52 46 3B 04 C8 75 ?? 48 63 CA 48 8D 0C 49 48 8B 4C C8 08 8B 41 18 48 85 C0 74 ?? 48 8B 49 10 8B 54 24 ?? 48 C1 E0 04 45 31 C0 42 39 54 01 08",
             "48 89 D6 8B 41 28 3B 42 08 75 ?? 31 FF 48 8B 0E 48 89 F2 E8 ?? ?? ?? ?? 89 F8 48 83 C4 70 5B 5F 5E 41 5C 41 5D 41 5E 41 5F C3 48 89 CF 48 8D 59 20 8B 05 ?? ?? ?? ?? 8B 0D ?? ?? ?? ?? 65 48 8B 14 25 58 00 00 00 48 8B 0C CA 3B 81 ?? ?? ?? ?? 0F 8F ?? ?? ?? ?? 49 BD 19 7C 4A 7F B9 79 37 9E 48 8D 15 ?? ?? ?? ??"
@@ -58,6 +58,8 @@ namespace MultiPresence.Models.RLR
             if (Byte(3, 2) != Byte(4, 2) || Byte(3, 11) != Byte(4, 10)) throw Invalid("Lums operands");
             ulong prisoner = Byte(6, 18), adjust = (ulong)-(sbyte)Byte(7, 7);
             if (Byte(7, 3) != prisoner || Byte(9, 33) != adjust) throw Invalid("Teensies operands");
+            uint modeArray = Hypervisor.Read<uint>(h[10] + 13, true);
+            if (Hypervisor.Read<uint>(h[10] + 19, true) != modeArray + sizeof(ulong)) throw Invalid("game mode array operands");
             if (Rel(12, 1, 5) != h[11]) throw Invalid("gameplay state cross-check");
             ulong current = Byte(13, 5), pair = Byte(13, 0x30);
             if (current != pair + 8) throw Invalid("gameplay state operands");

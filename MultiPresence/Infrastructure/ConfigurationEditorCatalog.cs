@@ -332,6 +332,71 @@ internal static class ConfigurationEditorCatalog
                 case "difficulty": return "Normal";
             }
         }
+        if (game == "sonicfrontiers")
+        {
+            switch (key)
+            {
+                case "stage": return "Cyber Space 1-1";
+                case "location": return "Green Hill";
+                case "difficulty": return "Normal";
+                case "rings": return "14";
+                case "maxrings": return "999";
+                case "redrings": return "1";
+                case "maxredrings": return "5";
+                case "pauseddisplay": return "Paused | ";
+                case "locationdisplay": return " | Green Hill";
+                case "statsdisplay": return "Normal | Rings: 14/999 | Red Star Rings: 1/5";
+            }
+        }
+        if (game == "pragmata")
+        {
+            switch (key)
+            {
+                case "sector": return "Mass Production Array";
+                case "area": return "Side Alley";
+                case "areadisplay": return " | Side Alley";
+                case "objective": return "Contact Earth from the Comms Tower";
+                case "subobjective": return "Hack the beacons (three left)";
+                case "subobjectivedisplay": return " | Hack the beacons (three left)";
+                case "difficulty": return "Standard";
+                case "health": return "447";
+                case "maxhealth": return "1320";
+                case "healthdisplay": return " | HP 447/1320";
+            }
+        }
+        if (game == "nierautomata")
+        {
+            switch (key)
+            {
+                case "location": return "Abandoned Factory";
+                case "sublocation": return "Underground Area";
+                case "sublocationdisplay": return " | Underground Area";
+                case "quest": return "Factory Recon";
+                case "objective": return "Remove the enemy's defense equipment.";
+                case "objectivedisplay": return " | Remove the enemy's defense equipment.";
+                case "character": return "2B";
+                case "level": return "2";
+                case "health": return "680";
+                case "maxhealth": return "954";
+                case "healthdisplay": return " | HP 680/954";
+                case "difficulty": return "Normal";
+                case "route": return "A";
+                case "routedisplay": return " | Route A";
+                case "money": return "1410";
+                case "experience": return "101";
+            }
+        }
+        if (game == "raymanoriginsenhancededition")
+        {
+            switch (key)
+            {
+                case "world": return "Jibberish Jungle";
+                case "level": return "It's a Jungle Out There...";
+                case "pauseddisplay": return "Paused | ";
+                case "lums": return "25";
+                case "lumsdisplay": return " | Lums: 25";
+            }
+        }
         if (game == "raymanlegendsretold")
         {
             switch (key)
