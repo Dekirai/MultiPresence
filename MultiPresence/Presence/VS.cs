@@ -128,6 +128,11 @@ namespace MultiPresence.Presence
                 modes.Add("Random LevelUp");
             }
 
+            if (snapshot.Survarots)
+            {
+                modes.Add("Survarots");
+            }
+
             var time = TimeSpan.FromSeconds(float.IsFinite(snapshot.Time) ? Math.Max(0, snapshot.Time) : 0);
             return new Dictionary<string, object>
             {
@@ -155,7 +160,7 @@ namespace MultiPresence.Presence
             };
         }
 
-        private sealed record Snapshot(bool IsAdventure, bool IsInGame, int CharacterId, int StageId, float Coins, float RunCoins, int Kills, float Health, int Level, float Time, bool Hyper, bool Hurry, bool Arcanas, bool LimitBreak, bool Inverse, bool Endless, bool Eggs, bool RandomEvents, bool RandomLevelUp, int MaxWeapons, EquippedItem[] Weapons, EquippedItem[] Passives);
+        private sealed record Snapshot(bool IsAdventure, bool IsInGame, int CharacterId, int StageId, float Coins, float RunCoins, int Kills, float Health, int Level, float Time, bool Hyper, bool Hurry, bool Arcanas, bool LimitBreak, bool Inverse, bool Endless, bool Eggs, bool RandomEvents, bool RandomLevelUp, bool Survarots, int MaxWeapons, EquippedItem[] Weapons, EquippedItem[] Passives);
         private sealed record EquippedItem(int Id, int Level)
         {
             public string Name => Items.GetEquipmentName(Id);
@@ -179,14 +184,14 @@ namespace MultiPresence.Presence
 
             if (config == 0)
             {
-                var adventureConfig = Pointer(playerOptions + 0x78);
-                config = adventureConfig != 0 && Hypervisor.Read<byte>(adventureConfig + 0x308, true) != 0 ? adventureConfig : Pointer(playerOptions + 0x50);
+                var adventureConfig = Pointer(playerOptions + 0x80);
+                config = adventureConfig != 0 && Hypervisor.Read<byte>(adventureConfig + 0x360, true) != 0 ? adventureConfig : Pointer(playerOptions + 0x50);
             }
 
             RequireObject(config, "PlayerOptionsData", "VampireSurvivors.Data");
-            var data = Hypervisor.ReadArray(config, 0xA0, true);
+            var data = Hypervisor.ReadArray(config, 0xA8, true);
             var gameManager = GetGameManager();
-            var isInGame = gameManager != 0 && Hypervisor.Read<byte>(gameManager + 0x209, true) != 0;
+            var isInGame = gameManager != 0 && Hypervisor.Read<byte>(gameManager + 0x219, true) != 0;
             float time = 0, health = 0;
             int level = 0;
             EquippedItem[] weapons = [], passives = [];
@@ -201,14 +206,14 @@ namespace MultiPresence.Presence
                 var character = GetActiveCharacter(playerOptions);
                 if (character != 0)
                 {
-                    health = Hypervisor.Read<float>(character + 0x240, true);
-                    level = Hypervisor.Read<int>(character + 0x244, true);
+                    health = Hypervisor.Read<float>(character + 0x260, true);
+                    level = Hypervisor.Read<int>(character + 0x264, true);
                     weapons = ReadEquipment(Pointer(character + 0xC0));
                     passives = ReadEquipment(Pointer(character + 0xC8));
                 }
             }
 
-            return new Snapshot(isAdventure, isInGame, BitConverter.ToInt32(data, 0x54), BitConverter.ToInt32(data, 0x58), BitConverter.ToSingle(data, 0x94), BitConverter.ToSingle(data, 0x98), BitConverter.ToInt32(data, 0x9C), health, level, time, data[0x5C] != 0, data[0x5E] != 0, data[0x5F] != 0, data[0x60] != 0, data[0x61] != 0, data[0x62] != 0, data[0x63] != 0, data[0x74] != 0, data[0x75] != 0, BitConverter.ToInt32(data, 0x88), weapons, passives);
+            return new Snapshot(isAdventure, isInGame, BitConverter.ToInt32(data, 0x54), BitConverter.ToInt32(data, 0x58), BitConverter.ToSingle(data, 0x94), BitConverter.ToSingle(data, 0x98), BitConverter.ToInt32(data, 0xA4), health, level, time, data[0x5C] != 0, data[0x5E] != 0, data[0x5F] != 0, data[0x60] != 0, data[0x61] != 0, data[0x62] != 0, data[0x63] != 0, data[0x74] != 0, data[0x75] != 0, data[0x6C] != 0, BitConverter.ToInt32(data, 0x88), weapons, passives);
         }
 
         private static ulong GetGameManager()

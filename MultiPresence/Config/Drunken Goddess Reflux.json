@@ -1,0 +1,30 @@
+{
+    "Games": {
+        "Drunken Goddess Reflux": {
+            "Default": {
+                "Details": "In Main Menu",
+                "State": "",
+                "LargeAsset": "logo",
+                "SmallAsset": "",
+                "LargeAssetText": "Drunken Goddess Reflux",
+                "SmallAssetText": "",
+                "Button1Text": "",
+                "Button1URL": "",
+                "Button2Text": "",
+                "Button2URL": ""
+            },
+            "Ingame": {
+                "Details": "{levelname} - Round {round}",
+                "State": "{phase}{alcoholdisplay}",
+                "LargeAsset": "logo",
+                "SmallAsset": "",
+                "LargeAssetText": "Lv {playerlevel} | {coins} Coins | LP {life}/{maxlife} | {difficulty}",
+                "SmallAssetText": "",
+                "Button1Text": "",
+                "Button1URL": "",
+                "Button2Text": "",
+                "Button2URL": ""
+            }
+        }
+    }
+}

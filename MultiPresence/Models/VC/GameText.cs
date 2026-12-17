@@ -169,6 +169,7 @@ namespace MultiPresence.Models.VC
             { "FCC_Concetta", "Concetta" },
             { "FCC_Divano", "Divano" },
             { "FCC_Dommario", "Dommario" },
+            { "FCC_Exdash", "Exdash" },
             { "FCC_Gallo", "Gallo" },
             { "FCC_Gennaro", "Gennaro" },
             { "FCC_Giovanna", "Giovanna" },
@@ -185,6 +186,7 @@ namespace MultiPresence.Models.VC
             { "FCC_Porta", "Porta" },
             { "FCC_Pugnala", "Pugnala" },
             { "FCC_Ramba", "Ramba" },
+            { "FCC_Toastie", "Toastie" },
             { "FCC_Zi'Assunta", "Zi'Assunta" },
             { "TestCard_FCC_Mana", "Pasqualina" },
             { "TestCard_FCC_ManaDuration", "Dommario" },
@@ -204,6 +206,7 @@ namespace MultiPresence.Models.VC
             { "FCC_Concetta", "Concetta Caciotta" },
             { "FCC_Divano", "Divano Thelma" },
             { "FCC_Dommario", "Dommario" },
+            { "FCC_Exdash", "Exdash Exiviiq" },
             { "FCC_Gallo", "Iguana Gallo Valletto" },
             { "FCC_Gennaro", "Gennaro Belpaese" },
             { "FCC_Giovanna", "Giovanna Grana" },
@@ -220,6 +223,7 @@ namespace MultiPresence.Models.VC
             { "FCC_Porta", "Porta Ladonna" },
             { "FCC_Pugnala", "Pugnala Provola" },
             { "FCC_Ramba", "Bianca Ramba" },
+            { "FCC_Toastie", "Toastie" },
             { "FCC_Zi'Assunta", "Zi'Assunta Belpaese" },
             { "TestCard_FCC_Mana", "Pasqualina Belpaese" },
             { "TestCard_FCC_ManaDuration", "Dommario" },
@@ -229,6 +233,7 @@ namespace MultiPresence.Models.VC
         };
         private static readonly Dictionary<string, string> Dungeons = new Dictionary<string, string>(StringComparer.Ordinal)
         {
+            { "Dungeon_BoneDeep_01", "???" },
             { "Dungeon_CappellaMagna_01", "Cappella Magna" },
             { "Dungeon_CappellaMagna_02", "Cappella Ultima" },
             { "Dungeon_DairyPlant_01", "Dairy Plant" },
@@ -243,6 +248,7 @@ namespace MultiPresence.Models.VC
             { "Dungeon_Madforest_02", "Furious Forest" },
             { "Dungeon_Madforest_03", "Berserk Wood" },
             { "Dungeon_Moongolow_teaser", "???" },
+            { "Dungeon_Sewers_01", "???" },
             { "Dungeon_Soda_01", "Moongolow" },
             { "Dungeon_Soda_02", "Moongohigh" },
             { "Dungeon_TinyBridge_01", "Teeny Bridge" },

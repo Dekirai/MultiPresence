@@ -386,6 +386,59 @@ internal static class ConfigurationEditorCatalog
                 case "experience": return "101";
             }
         }
+        if (game == "godofwar")
+        {
+            switch (key)
+            {
+                case "realm": return "Midgard";
+                case "region": return "Wildwoods";
+                case "location": return "Midgard - Wildwoods";
+                case "quest": return "The Marked Trees";
+                case "objective": return "Return to the house";
+                case "objectivedisplay": return " | Return to the house";
+                case "difficulty": return "Balanced Experience";
+                case "newgameplus": return "New Game";
+                case "level": return "1";
+                case "health": return "100";
+                case "maxhealth": return "100";
+                case "healthdisplay": return " | HP 100/100";
+                case "hacksilver": return "8276";
+                case "experience": return "319";
+                case "playtime": return "0:49";
+            }
+        }
+        if (game == "drunkengoddessreflux")
+        {
+            switch (key)
+            {
+                case "levelname": return "Level 3";
+                case "level": return "3";
+                case "round": return "4";
+                case "phase": return "Drinking with Femme";
+                case "alcohol": return "6";
+                case "maxalcohol": return "26";
+                case "femmealcohol": return "5";
+                case "femmemaxalcohol": return "78";
+                case "alcoholdisplay": return " | You 6/26 | Femme 5/78";
+                case "difficulty": return "Straight";
+                case "playerlevel": return "8";
+                case "experience": return "316";
+                case "coins": return "999";
+                case "life": return "1";
+                case "maxlife": return "2";
+            }
+        }
+        if (game == "phantombladezero")
+        {
+            switch (key)
+            {
+                case "difficulty": return "Pathbreaker";
+                case "health": return "850";
+                case "maxhealth": return "850";
+                case "days": return "64";
+                case "dust": return "19123";
+            }
+        }
         if (game == "raymanoriginsenhancededition")
         {
             switch (key)
