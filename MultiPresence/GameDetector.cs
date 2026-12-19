@@ -165,6 +165,17 @@ public static class GameDetector
             {
                 games.Add(new DetectedGame("Elden Ring", "eldenring", eldenRing.Id));
             }
+
+            var hasSotcLauncher = processes.ContainsKey("SotC");
+            foreach (var candidate in allProcesses)
+            {
+                if (string.Equals(SafeProcessName(candidate), "bb-probe", StringComparison.OrdinalIgnoreCase) &&
+                    Models.SOTC.SaveReader.IsShadowOfTheColossusProcess(candidate, hasSotcLauncher))
+                {
+                    games.Add(new DetectedGame("Shadow of the Colossus", "bb-probe", candidate.Id));
+                    break;
+                }
+            }
         }
         catch (Exception exception) when (exception is not OutOfMemoryException and not StackOverflowException)
         {

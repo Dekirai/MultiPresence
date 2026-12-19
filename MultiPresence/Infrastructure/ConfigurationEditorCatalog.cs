@@ -439,6 +439,23 @@ internal static class ConfigurationEditorCatalog
                 case "dust": return "19123";
             }
         }
+        if (game == "shadowofthecolossus")
+        {
+            switch (key)
+            {
+                case "location": return "Shrine of Worship";
+                case "colossi": return "3";
+                case "colossidisplay": return "3/16 Colossi";
+                case "progress": return "3 Defeated";
+                case "difficulty": return "Hard";
+                case "difficultydisplay": return " | Hard";
+                case "playtime": return "1h 24m 10s";
+                case "playtimedisplay": return " | 1h 24m 10s";
+                case "subtitle": return "Shrine of Worship - 3 Defeated - Hard";
+                case "detail": return "Played for 1h 24m 10s";
+                case "titleid": return "CUSA08809";
+            }
+        }
         if (game == "raymanoriginsenhancededition")
         {
             switch (key)

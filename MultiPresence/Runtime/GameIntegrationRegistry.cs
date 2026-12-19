@@ -96,6 +96,7 @@ internal static class GameIntegrationRegistry
             ["Scott Pilgrim EX"] = SPEX.DoAction,
             ["Scott Pilgrim vs The World"] = Sync(SPTG.DoAction),
             ["Shadow Generations"] = Sync(SXSG.DoShadowAction),
+            ["Shadow of the Colossus"] = SOTC.DoAction,
             ["Shin Megami Tensei III"] = Sync(SMT3.DoAction),
             ["Shin Megami Tensei V"] = Sync(SMT5.DoAction),
             ["SILENT HILL 2"] = SH2.DoAction,
