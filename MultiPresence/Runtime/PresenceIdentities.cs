@@ -22,6 +22,12 @@ internal static class PresenceIdentities
         return new Identity(name, map.ToFrozenDictionary(StringComparer.OrdinalIgnoreCase), fallback);
     }
 
+    private static Identity External(string name, string fallback, params (string Key, string Url)[] assets)
+    {
+        var map = assets.ToDictionary(asset => asset.Key, asset => asset.Url, StringComparer.OrdinalIgnoreCase);
+        return new Identity(name, map.ToFrozenDictionary(StringComparer.OrdinalIgnoreCase), fallback);
+    }
+
     private static readonly FrozenDictionary<string, Identity> Identities = new Dictionary<string, Identity>
     {
         ["ball-x-pit"] = Hosted("BALL x PIT", "ball-x-pit", true, "logo"),
@@ -110,6 +116,15 @@ internal static class PresenceIdentities
         ["scott-pilgrim-ex"] = Hosted("Scott Pilgrim EX", "scott-pilgrim-ex", false, "logo"),
         ["scott-pilgrim-vs-the-world"] = Hosted("Scott Pilgrim vs The World", "scott-pilgrim-vs-the-world", true, "logo"),
         ["shadow-generations"] = Hosted("Shadow Generations", "shadow-generations", true, "logo"),
+        ["shadow-of-the-colossus"] = External(
+            "Shadow of the Colossus",
+            "https://image.api.playstation.com/vulcan/img/rnd/202010/2319/XtqYrG2LWer39eExYBsh9J5x.png",
+            ("logo", "https://image.api.playstation.com/vulcan/img/rnd/202010/2319/XtqYrG2LWer39eExYBsh9J5x.png"),
+            ("cover", "https://image.api.playstation.com/vulcan/img/rnd/202010/2319/XtqYrG2LWer39eExYBsh9J5x.png"),
+            ("art", "https://image.api.playstation.com/vulcan/img/rnd/202010/2823/PrHhn64rGQoXEI2ZCxqeRFhM.png"),
+            ("poster", "https://image.api.playstation.com/vulcan/img/rnd/202010/2823/13c4K2rs7knjs7aMjTAL4mib.png"),
+            ("banner", "https://image.api.playstation.com/vulcan/img/rnd/202010/2823/TcLaQrg7bZt09VnqinmU92YH.jpg"),
+            ("title", "https://image.api.playstation.com/vulcan/img/rnd/202010/2621/LbiryJQBtK6oyt8s8EqE0Ths.png")),
         ["shin-megami-tensei-iii"] = Hosted("Shin Megami Tensei III Nocturne", "shin-megami-tensei-iii", true, "logo", "idle", "battle"),
         ["shin-megami-tensei-v"] = Hosted("Shin Megami Tensei V", "shin-megami-tensei-v", true, "logo", "idle", "battle"),
         ["silent-hill-2"] = Hosted("SILENT HILL 2", "silent-hill-2", true, "logo"),

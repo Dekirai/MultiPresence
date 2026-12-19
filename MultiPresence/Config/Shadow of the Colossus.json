@@ -1,0 +1,30 @@
+{
+    "Games": {
+        "Shadow of the Colossus": {
+            "Default": {
+                "Details": "Exploring the Forbidden Lands",
+                "State": "",
+                "LargeAsset": "logo",
+                "SmallAsset": "",
+                "LargeAssetText": "Shadow of the Colossus",
+                "SmallAssetText": "",
+                "Button1Text": "",
+                "Button1URL": "",
+                "Button2Text": "",
+                "Button2URL": ""
+            },
+            "Ingame": {
+                "Details": "{location}",
+                "State": "{colossidisplay}{difficultydisplay}",
+                "LargeAsset": "logo",
+                "SmallAsset": "",
+                "LargeAssetText": "Shadow of the Colossus{playtimedisplay}",
+                "SmallAssetText": "",
+                "Button1Text": "",
+                "Button1URL": "",
+                "Button2Text": "",
+                "Button2URL": ""
+            }
+        }
+    }
+}
